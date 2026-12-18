@@ -150,7 +150,7 @@ html,body{background:#0b1f14}
 #mFill{position:absolute;left:8%;top:0;bottom:0;width:0;background:linear-gradient(90deg,#2bb24c,#d9ff8a 70%,#ffb52e);border-radius:0 12px 12px 0}
 #mSnap{position:absolute;top:-6px;bottom:-6px;width:4px;margin-left:-2px;background:#fff;border-radius:2px}
 #mSweet{position:absolute;top:0;bottom:0;background:rgba(255,255,255,.28)}
-#mPow{position:absolute;top:-8px;bottom:-8px;width:3px;margin-left:-1px;background:#ffd166;display:none}
+#mPow{position:absolute;top:-12px;bottom:-12px;width:7px;margin-left:-3px;background:#ffd166;border-radius:3px;box-shadow:0 0 10px #ffd166,0 0 0 2px #2a1200;display:none}
 #mMark{position:absolute;top:-10px;bottom:-10px;width:6px;margin-left:-3px;background:#fff;border:2px solid #062611;border-radius:3px}
 #mLab{display:flex;justify-content:space-between;font-size:11px;font-weight:800;margin-top:4px;opacity:.85;text-shadow:0 1px 3px #000}
 #mTxt{text-align:center;font-weight:900;font-size:14px;margin-bottom:6px;text-shadow:0 2px 4px #000}
@@ -173,6 +173,12 @@ body.touch #lbMini{display:none}
 .bird{color:#ff6b6b;font-weight:900}.eag{color:#ffd166;font-weight:900}.bog{color:#93c5fd}
 .rv{color:#ff9a7a;font-weight:900}
 .hint{position:absolute;left:50%;top:14%;transform:translateX(-50%);background:rgba(6,20,12,.85);border:1px solid #8be36a;padding:8px 14px;border-radius:12px;font-weight:800;font-size:14px;text-align:center;display:none;max-width:90vw}
+#tut{position:absolute;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translateX(-50%);width:min(460px,92vw);background:rgba(8,24,14,.95);border:2px solid #ffd166;border-radius:14px;padding:10px 14px;pointer-events:auto;display:none;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#tut .tt{font-size:11px;font-weight:900;letter-spacing:2px;color:#ffd166}
+#tutTx{font-size:16px;font-weight:800;line-height:1.4;margin:4px 0 6px}
+#tut .tb{display:flex;justify-content:space-between;align-items:center;font-size:11px;opacity:.85}
+#tut button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;padding:3px 8px;font:700 11px system-ui,sans-serif;cursor:pointer}
+#tut.pop{animation:tp .35s}@keyframes tp{0%{transform:translateX(-50%) scale(.9)}100%{transform:translateX(-50%) scale(1)}}
 </style>
 </head>
 <body>
@@ -218,6 +224,7 @@ body.touch #lbMini{display:none}
   <div id="banner"><div id="bT"></div><div id="bS"></div></div>
   <div id="flash"></div>
   <div class="hint" id="hint"></div>
+  <div id="tut"><div class="tt">🎓 COACH</div><div id="tutTx"></div><div class="tb"><span id="tutN"></span><button onclick="skipTutorial()">Skip tutorial</button></div></div>
   <div id="meter"><div id="mTxt"></div><div id="mBar"><div id="mSweet"></div><div id="mFill"></div><div id="mSnap"></div><div id="mPow"></div><div id="mMark"></div></div><div id="mLab"><span>◀ HOOK · SLICE ▶</span><span>POWER</span><span>100%</span></div></div>
   <div id="shot"></div>
   <div id="ctl"></div>
@@ -525,10 +532,10 @@ function showHub(){
  ${o.bye?'':`<div class="mt">Field strength <b>${Math.round(oppBase(c.stage))}</b> · You <b>${ovr()}</b></div>`}
  ${lg?`<div class="mt" style="margin-top:8px">Last event: <b class="${lg.place===1?'win':lg.place<=10?'gold':''}">${lg.pos}</b> (${lg.tp}) at ${escH(lg.name)}</div>`:''}</div>
  <div class="card"><h3>Team Spot</h3><div class="next">${roleName()}</div>${isTop()?'<div class="mt">You\'re the top player. Everyone watches you tee off.</div>':`<div class="bar" style="margin:8px 0 6px"><i style="width:${c.trust||0}%"></i></div><div class="mt">Coach trust <b>${c.trust||0}/100</b> · Next: <b>${ROLES[c.stage][c.role+1]}</b></div><div class="mt" style="margin-top:4px">Make birdies and finish high to earn trust. Higher spots mean tougher fields and more skill points.</div>`}</div>
- ${o.bye?`<button class="btn green" onclick="byeWeek()">⛳ Take the Practice Week</button>`:`<button class="btn green" onclick="startGame()">🏌️ Play Event</button>`}
+ ${o.bye?`<button class="btn green" onclick="byeWeek()">⛳ Take the Practice Week</button>`:`<button class="btn green" onclick="startGame(false)">🏌️ Play Event</button>`}
  <div class="row">${o.bye?'':`<button class="btn alt small" style="min-width:122px" onclick="simGame()">⏩ Sim Event</button>`}<button class="btn alt small" style="min-width:122px" onclick="showTrain()">💪 Training${c.sp?`<span class="spb">${c.sp}</span>`:''}</button></div>
  <div class="row"><button class="btn alt small" style="min-width:122px" onclick="showStats()">📊 Career</button><button class="btn alt small" style="min-width:122px" onclick="showLookEditor(true)">🧢 My Look</button></div>
- <div class="row"><button class="btn alt small" style="min-width:122px" onclick="showSettings('hub')">⚙️ Settings</button></div>
+ <div class="row"><button class="btn alt small" style="min-width:122px" onclick="showSettings('hub')">⚙️ Settings</button><button class="btn alt small" style="min-width:122px" onclick="startGame(true)">🎓 Tutorial</button></div>
  ${c.stage==='PRO'?`<div class="card" style="text-align:center"><div class="mt">Sponsor deal: <b class="gold">$${c.salary.toFixed(1)}M</b>/yr · Career earnings <b class="gold">$${c.money.toFixed(1)}M</b> · Majors: <b class="gold">${majors(c)}</b></div></div>`:''}
  <div class="row"><button class="btn alt small" style="min-width:122px" onclick="showTitle()">Main Menu</button><button class="btn alt small" style="min-width:122px" onclick="goHub()">🎮 My Games</button></div>
  ${c.stage==='PRO'?`<button class="btn red small" onclick="confirmRetire()">Retire</button>`:''}`;
@@ -567,7 +574,7 @@ function showSettings(back){
  <div class="card"><h3>Camera</h3><div class="opts">${opt('cam','close','Close')}${opt('cam','far','Far')}</div></div>
  <div class="card"><h3>Difficulty</h3><div class="opts">${opt('diff','easy','Easy')}${opt('diff','normal','Normal')}${opt('diff','hard','Hard')}</div></div>
  <div class="card"><h3>Sound</h3><div class="opts">${opt('sound',true,'On')}${opt('sound',false,'Off')}</div></div>
- <div class="card"><h3>Controls</h3><div class="mt" style="line-height:1.6">⌨️ Drag the mouse or A/D aim (hold Shift for fine aim) · W/S change club · Space or click to hit · V overhead view · Tab leaderboard · Esc pause<br>Power is set for you on every shot: aim at the white ring (or line the dotted putt line up with the hole). Your skills decide how straight it goes.<br>🛺 Between shots, drive the cart to your ball: W/S gas and reverse, A/D steer, E to get out.<br>📱 Buttons for aim, club, view and swing</div></div>
+ <div class="card"><h3>Controls</h3><div class="mt" style="line-height:1.6">⌨️ Drag the mouse or A/D aim (hold Shift for fine aim) · W/S change club · Space or click to hit · V overhead view · Tab leaderboard · Esc pause<br>Swing: press 1) to start, 2) when the bar hits the YELLOW line (best power for the white ring), 3) when the marker comes back to the WHITE line to hit it straight. Putts: power is set for you, just line up the dotted line and press once. Replay the tutorial anytime from the career menu.<br>🛺 Between shots, drive the cart to your ball: W/S gas and reverse, A/D steer, E to get out.<br>📱 Buttons for aim, club, view and swing</div></div>
  <div class="card"><h3>Events</h3><div class="mt" style="line-height:1.6">Every event is a ${settings.holes}-hole stroke play round against a 30-player field. Lowest score wins. Ties for the win go to a playoff. Water and out of bounds cost a penalty stroke.</div></div>
  ${settingsBack==='hub'?`<button class="btn red small" onclick="askConfirm('Delete this career forever?','Delete',()=>{delNow()})">Delete Career</button>`:''}
  <button class="btn" onclick="${settingsBack==='hub'?'showHub()':'showTitle()'}">Back</button>`;
@@ -1066,16 +1073,19 @@ function aimDir(a){return {x:Math.sin(a),z:-Math.cos(a)};}
 function angTo(fx,fz,tx,tz){return Math.atan2(tx-fx,-(tz-fz));}
 function dist2(a,b){return Math.hypot(a.x-b.x,a.z-b.z);}
 
-function startGame(){
- const ev=nextOpp();if(!ev||ev.bye)return;
- const pars=holePars(settings.holes,ev.seed);
- G={ev,pars,field:buildField(ev,pars),hi:0,scores:[],S:blankStats(),tp:0,moments:0,view:false};
+function startGame(tut){
+ if(!tut&&!career.tutDone)return askTutorial();
+ let ev=nextOpp();if(!tut&&(!ev||ev.bye))return;
+ if(tut)ev={name:'Tutorial · Practice Hole',course:'Practice Course',seed:20261217,tutorial:true};
+ const pars=tut?[4]:holePars(settings.holes,ev.seed);
+ G={ev,pars,field:tut?[]:buildField(ev,pars),hi:0,scores:[],S:blankStats(),tp:0,moments:0,view:false,tutorial:!!tut};
+ $('tut').style.display=tut?'block':'none';if(tut){G.tut={step:0,aimed:0};}
  inGame=true;paused=false;
  $('hud').classList.add('show');showScreen(null);
  if(golfer)scene.remove(golfer);
  golfer=makeGolferMesh(career.team.color,career.look);scene.add(golfer);
  if(cartMesh)scene.remove(cartMesh);cartMesh=makeCart(career.team.color);scene.add(cartMesh);
- ac();renderControls();loadHole(0);
+ ac();renderControls();loadHole(0);if(G.tutorial)tutShow();
 }
 function loadHole(i){
  const H=genHole(G.ev.seed+i*7919,G.pars[i],career.stage);
@@ -1113,8 +1123,9 @@ function setupShot(first){
  const lead=leaderNow();if(G.hi>=G.pars.length-2&&lead!==null&&G.tp-lead<=1)pr+=0.35;
  G.pressure=clamp(pr,0,1);
  placeGolfer();updateAim();updateHUD();renderControls();
+ tutEvent('setup');
 }
-function leaderNow(){const thru=G.hi;if(!thru)return 0;const arr=rankField(G.field,G.tp,thru,G.pars);return Math.min(...arr.filter(e=>!e.me).map(e=>e.tp));}
+function leaderNow(){if(G.tutorial)return null;const thru=G.hi;if(!thru)return 0;const arr=rankField(G.field,G.tp,thru,G.pars);return Math.min(...arr.filter(e=>!e.me).map(e=>e.tp));}
 function placeGolfer(){
  const b=G.ball.p,d=aimDir(G.aim),putt=G.ci===PUTTER;
  const ry=Math.atan2(-d.z,d.x);golfer.rotation.set(0,ry,0);
@@ -1162,7 +1173,9 @@ function swingPress(){
  if(!G||paused)return;
  if(G.phase==='card'){continueAfterCard();return;}
  if(G.phase==='drive'){if(G.canExit)exitCart();return;}
- if(G.phase==='aim'){if(G.ci===PUTTER&&G.D<0.05)return;computeAuto();G.phase='up';G.m=0;G.power=0;G.view=false;sfx.tick();return;}
+ if(G.phase==='aim'){if(G.ci===PUTTER&&G.D<0.05)return;computeAuto();G.phase='up';G.m=0;G.power=0;G.view=false;sfx.tick();renderControls();tutEvent('start');return;}
+ if(G.phase==='up'){if(G.ci===PUTTER)return;G.power=clamp(G.m,2,105);G.phase='down';sfx.tick();renderControls();tutEvent('power');return;}
+ if(G.phase==='down'){execShot(G.m+jitter());return;}
 }
 function execShot(err){
  const H=G.H,b=G.ball,club=CLUBS[G.ci],putt=!!club.putt;
@@ -1173,19 +1186,22 @@ function execShot(err){
   const v0=G.autoV*(G.lie==='green'?1:1.3)*(1+randn()*pe*pf*0.5);
   const a=G.aim+randn()*ae*pf;const dd=aimDir(a);b.v={x:dd.x*v0,y:0,z:dd.z*v0};b.mode='roll';b.curve={x:0,z:0};G.putts++;sfx.putt();
  }else{
-  const dm=settings.diff==='easy'?0.7:settings.diff==='hard'?1.25:1;let eff=randn()*(100-shotAccAttr())*0.045*dm*(G.lie==='rough'?1.3:1)*(1+G.pressure*(100-career.attrs.men)/100);
-  const f=Math.min(G.power,100)/100;let carry=carryOf(G.ci,G.lie)*f*(1+randn()*(100-shotAccAttr())*0.0008*dm);
+  const sw=sweetHalf()*(G.tutorial?1.6:1);let eff=Math.abs(err)<=sw?0:Math.sign(err)*(Math.abs(err)-sw);
+  if(err<-7.5)eff=Math.min(eff,-9);
+  const f=Math.min(G.power,105)/100;let carry=carryOf(G.ci,G.lie)*Math.min(f,1)*(G.power>100?1+(G.power-100)*0.008:1);
+  if(Math.abs(eff)>8){carry*=0.55;msg='SHANK!';}
   if(G.lie==='rough')carry*=rand(0.92,1.04);
   const ang=club.ang*(G.lie==='sand'?1.1:1),sp=speedFor(Math.max(3,carry),ang);
   const dirA=G.aim+eff*0.011+(G.lie==='rough'?randn()*0.02:0)+(G.lie==='sand'&&G.ci<9?randn()*0.03:0);
   const d=aimDir(dirA),right={x:Math.cos(G.aim),z:Math.sin(G.aim)};
-  const cv=eff*(G.ci<2?0.3:0.2);
+  const cv=eff*(G.ci<2?0.6:0.42);
   b.v={x:d.x*sp*Math.cos(ang),y:sp*Math.sin(ang),z:d.z*sp*Math.cos(ang)};b.curve={x:right.x*cv,z:right.z*cv};b.mode='air';b.airT=0;b.lastDry={x:b.p.x,z:b.p.z};b.firstLand=true;
-  msg=Math.abs(eff)<0.7?'PURE STRIKE!':Math.abs(eff)<2.2?(eff>0?'Slight fade':'Slight draw'):(eff>0?'Slice!':'Hook!');
+  if(!msg)msg=eff===0?(Math.abs(G.power-G.autoPow)<4?'PERFECT!':'Pure strike'):Math.abs(eff)<2.5?(eff>0?'Slight fade':'Slight draw'):(eff>0?'Slice!':'Hook!');
+  if(G.power>100.5&&!msg.includes('SHANK'))msg='Overswing! '+msg;
   sfx.hit();setTrail(true);
  }
  sfx.whoosh();if(msg)flash(msg);
- G.phase='flight';G.anim=0;G.flightT=0;aimDots.visible=false;aimRing.visible=false;G.view=false;
+ tutEvent('shot');G.phase='flight';G.anim=0;G.flightT=0;aimDots.visible=false;aimRing.visible=false;G.view=false;
  updateHUD();renderControls();
 }
 function setTrail(reset){if(reset){trail.userData.n=0;trail.geometry.setDrawRange(0,0);trail.visible=true;}}
@@ -1251,7 +1267,7 @@ function holed(){
  const b=G.ball,H=G.H;b.mode='holed';b.v={x:0,y:0,z:0};b.p={x:H.pin.x,y:H.pinY-0.1,z:H.pin.z};sfx.cup();
  if(G.onGreenAt==null)G.onGreenAt=G.strokes-1;
  const chip=!G.shotFromGreen&&G.strokes>1,longPutt=G.shotFromGreen&&dist2(G.prev,H.pin)>8;
- endHole(G.strokes,false,{chip,longPutt,ace:G.strokes===1});
+ endHole(G.strokes,false,{chip,longPutt,ace:G.strokes===1});tutEvent('holed');
 }
 const SCORE_NAMES={'-3':'ALBATROSS!','-2':'EAGLE!','-1':'BIRDIE!','0':'PAR','1':'BOGEY','2':'DOUBLE BOGEY','3':'TRIPLE BOGEY'};
 function endHole(strokes,pickedUp,f){
@@ -1288,6 +1304,7 @@ function continueAfterCard(){
  loadHole(G.hi+1);
 }
 function endRound(){
+ if(G&&G.tutorial)return endTutorial();
  const g=G;inGame=false;if(cartMesh)cartMesh.visible=false;$('hud').classList.remove('show');$('drv').classList.remove('show');golfer.visible=false;trail.visible=false;
  G=null;resolveEvent(g.field,g.tp,g.pars,g.ev,g.S,false,g.moments);
 }
@@ -1320,11 +1337,13 @@ function makeCart(teamCol){
 function syncCart(){const c=G.cart,H=G.H,f=aimDir(c.yaw);const hf=hAt(H,c.x+f.x,c.z+f.z),hb=hAt(H,c.x-f.x,c.z-f.z);cartMesh.position.set(c.x,hAt(H,c.x,c.z),c.z);cartMesh.rotation.y=-c.yaw;cartMesh.rotation.x=Math.atan2(hf-hb,2);}
 function needDist(){const s=surfAt(G.H,G.ball.p.x,G.ball.p.z);return s==='green'||s==='fringe'?18:7;}
 function startDrive(){
+ setTimeout(()=>tutEvent('drive'),0);
  G.phase='drive';G.canExit=false;G.view=false;aimDots.visible=false;aimRing.visible=false;
  const u=golfer.userData;cartMesh.add(golfer);golfer.position.set(-0.32,0.15,0.18);golfer.rotation.set(0,Math.PI,0);u.P.rotation.z=0;u.T.rotation.y=0;u.A.rotation.x=-1.2;u.club.visible=u.shaft.visible=false;
  sfx.pop();renderControls();updateHUD();
 }
 function exitCart(){
+ tutEvent('exit');
  G.cart.v=0;scene.add(golfer);golfer.userData.club.visible=golfer.userData.shaft.visible=true;sfx.pop();
  for(const k of['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'])keys[k]=false;
  setupShot(false);
@@ -1341,9 +1360,50 @@ function driveUpdate(dt){
  if(!blocked)for(const t of H.trees){if(Math.hypot(nx-t.x,nz-t.z)<1.4){blocked=true;break;}}
  if(blocked){if(Math.abs(c.v)>4)sfx.thud();c.v=-c.v*0.25;}else{c.x=nx;c.z=nz;}
  syncCart();
- const d=dist2(c,G.ball.p);G.canExit=d<=needDist();
+ const d=dist2(c,G.ball.p);G.canExit=d<=needDist();if(G.canExit)tutEvent('arrive');
  $('hint').textContent=G.canExit?`🛑 You're at your ball! Press ${touchMode?'GET OUT':'E or Space'} to get out`:`🛺 Drive to your ball · ${Math.round(d)} yd away`;
 }
+
+/* ================= TUTORIAL ================= */
+const TUT=[
+ {id:'aim',txt:()=>`Welcome! First, <b>aim</b>. ${touchMode?'Use the ◀ AIM ▶ buttons':'Drag the mouse left/right (or A / D)'} to point at the <b>white ring</b>. That ring is where the ball lands.`},
+ {id:'club',txt:()=>`The <b>club</b> sets how far you can hit. ${touchMode?'Tap CLUB ▲ / ▼':'Press W or S'} to try a different club. (It picks a good one for you each shot.)`},
+ {id:'start',txt:()=>`Now <b>swing</b>! ${touchMode?'Tap SWING':'Press Space (or click)'} to start. The bar at the bottom will start filling.`},
+ {id:'power',txt:()=>`<b>Power:</b> the bar is filling up! ${touchMode?'Tap SWING':'Press Space'} when it reaches the <b style="color:#ffd166">YELLOW line</b>. That's the perfect power to reach the white ring.`},
+ {id:'shot',txt:()=>`<b>Accuracy:</b> the marker slides back left. ${touchMode?'Tap SWING':'Press Space'} when it's on the <b>WHITE line</b>. Early = slices right, late = hooks left. (It's slowed down for this lesson.)`},
+ {id:'drive',txt:()=>`Nice shot! ${touchMode?'Hold SWING':'Hold Space'} while the ball flies to speed it up. Wait for it to stop...`},
+ {id:'arrive',txt:()=>`Hop in the <b>golf cart</b>! ${touchMode?'GAS / REVERSE to go, ◀ STEER ▶ to turn':'W = gas, S = brake/reverse, A / D = steer'}. Follow the dotted line on the map to your ball.`},
+ {id:'exit',txt:()=>`You made it! ${touchMode?'Tap GET OUT':'Press E (or Space)'} to get out of the cart.`},
+ {id:'green',txt:()=>`Keep going! Do the same 3 presses: <b>start</b> → <b>yellow</b> → <b>white</b>. Get the ball onto the <b>green</b> (the smooth light-green circle).`},
+ {id:'holed',txt:()=>`You're on the green! <b>Putting</b> is easy: power is set for you. Just line up the <b>dotted line</b> with the hole (it shows how the ball curves on slopes), then ${touchMode?'tap SWING':'press Space'} once.`},
+ {id:'done',txt:()=>`🏆 That's golf! Fewer strokes = better score. Par is the target. Now go win some tournaments!`}
+];
+function tutShow(){if(!G||!G.tutorial)return;const st=TUT[G.tut.step];if(!st){$('tut').style.display='none';return;}$('tut').style.display='block';$('tutTx').innerHTML=st.txt();$('tutN').textContent=`Step ${Math.min(G.tut.step+1,TUT.length)} of ${TUT.length}`;const el=$('tut');el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');}
+function tutGo(id){const i=TUT.findIndex(t=>t.id===id);if(i>G.tut.step){G.tut.step=i;tutShow();sfx.pop();}}
+function tutEvent(ev,amt){
+ if(!G||!G.tutorial||!G.tut)return;const st=TUT[G.tut.step];if(!st)return;
+ if(ev==='aim'&&st.id==='aim'){G.tut.aimed+=amt||0;if(G.tut.aimed>0.12)tutGo('club');}
+ else if(ev==='club'&&st.id==='club')tutGo('start');
+ else if(ev==='start'&&G.ci!==PUTTER&&['aim','club','start'].includes(st.id))tutGo('power');
+ else if(ev==='power'&&st.id==='power')tutGo('shot');
+ else if(ev==='shot'&&G.ci!==PUTTER&&['power','shot'].includes(st.id))tutGo('drive');
+ else if(ev==='drive')tutGo('arrive');
+ else if(ev==='arrive')tutGo('exit');
+ else if(ev==='exit')tutGo('green');
+ else if(ev==='setup'){if(G.ci===PUTTER)tutGo('holed');else if(G.tut.step>=TUT.findIndex(t=>t.id==='drive'))tutGo('green');}
+ else if(ev==='holed')tutGo('done');
+}
+function askTutorial(){
+ showInfo(`<h2>🎓 FIRST TIME?</h2><div class="card" style="text-align:center;font-size:15px;line-height:1.5">Play a quick practice hole with a coach who shows you how to aim, swing, drive the cart and putt. It doesn't count toward your career.</div>
+ <button class="btn green" onclick="startGame(true)">Play Tutorial</button><button class="btn alt" onclick="career.tutDone=true;save();startGame(false)">Skip, I know golf</button>`);
+}
+function endTutorial(){
+ inGame=false;G=null;$('tut').style.display='none';$('hud').classList.remove('show');$('drv').classList.remove('show');
+ if(golfer)golfer.visible=false;if(cartMesh)cartMesh.visible=false;trail.visible=false;aimDots.visible=false;aimRing.visible=false;
+ career.tutDone=true;save();
+ showInfo(`<h2>TUTORIAL COMPLETE 🎓</h2><div class="card" style="text-align:center;font-size:15px;line-height:1.6">Remember the swing:<br><b>1)</b> Press to start<br><b>2)</b> Press on the <b style="color:#ffd166">yellow line</b> for power<br><b>3)</b> Press on the <b>white line</b> to hit it straight<br><br>Putts: just aim the dotted line and press once.<br>You can replay the tutorial from the career menu anytime.</div><button class="btn green" onclick="showHub()">Let's Play</button>`);
+}
+function skipTutorial(){if(!G||!G.tutorial)return;endTutorial();}
 
 /* ================= UPDATE ================= */
 function update(dt){
@@ -1352,12 +1412,13 @@ function update(dt){
  $('hint').style.display=G.phase==='drive'?'block':'none';
  if(G.phase==='aim'){
   const r=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);
-  if(r){const rate=(keys.ShiftLeft||keys.ShiftRight)?0.12:(G.ci===PUTTER?0.3:0.75);G.aim+=r*rate*dt;placeGolfer();updateAim();}
+  if(r){const rate=(keys.ShiftLeft||keys.ShiftRight)?0.12:(G.ci===PUTTER?0.3:0.75);G.aim+=r*rate*dt;placeGolfer();updateAim();tutEvent('aim',Math.abs(r*rate*dt));}
  }else if(G.phase==='up'){
-  G.m+=(G.ci===PUTTER?90:150)*dt;if(G.m>=G.autoPow){G.m=G.autoPow;G.power=G.autoPow;execShot(0);}
+  if(G.ci===PUTTER){G.m+=90*dt;if(G.m>=G.autoPow){G.m=G.autoPow;G.power=G.autoPow;execShot(0);}}
+  else{G.m+=meterSpeed()*(G.tutorial?0.75:1)*dt;if(G.m>=105){G.m=105;swingPress();}}
   const u=golfer.userData;u.P.rotation.z=-Math.min(G.m,105)/100*(G.ci===PUTTER?0.45:2.35);u.T.rotation.y=-Math.min(G.m,100)/100*(G.ci===PUTTER?0:0.6);
  }else if(G.phase==='down'){
-  G.m-=meterSpeed()*1.15*dt;if(G.m<-8){G.m=-8;execShot(-8);}
+  G.m-=meterSpeed()*1.15*(G.tutorial?0.75:1)*dt;if(G.m<-8){G.m=-8;execShot(-8);}
  }
  if(G.phase==='flight'||G.phase==='holed'){
   if(G.anim<1){G.anim=Math.min(1,G.anim+dt*4);const u=golfer.userData,t=G.anim,top=-Math.min(G.power,105)/100*(G.ci===PUTTER?0.45:2.35),end=G.ci===PUTTER?0.4:2.2;u.P.rotation.z=lerp(top,end,sstep(t));u.T.rotation.y=lerp(G.ci===PUTTER?0:-0.6,G.ci===PUTTER?0:0.7,sstep(t));}
@@ -1400,16 +1461,26 @@ function updateCam(dt){
  camera.position.copy(G.camPos);camera.lookAt(G.camLook);
 }
 function meterUI(){
- const on=G.phase==='aim'||G.phase==='up';$('meter').classList.toggle('on',on);if(!on)return;
- const toX=m=>((m+8)/113*100)+'%',putt=G.ci===PUTTER;
- $('mSnap').style.display='none';$('mSweet').style.display='none';$('mPow').style.display='block';$('mPow').style.left=toX(G.autoPow);
- $('mMark').style.left=toX(G.phase==='up'?G.m:0);$('mFill').style.width=(Math.min(G.phase==='up'?G.m:G.autoPow,100)/113*100)+'%';
- const key=touchMode?'tap SWING':'Space or click';
- let t=putt?`Putt · ${G.pmax} yd (power set for you) · aim with the dotted line · ${key} to putt`:`${CLUBS[G.ci].n} · ${Math.round(carryOf(G.ci,G.lie)*G.autoPow/100)} yd shot (power set for you) · ${key} to hit`;
- if(G.phase==='up')t='Swinging...';
- if(G.pressure>0.5&&G.phase==='aim')t='😰 Pressure · '+t;
+ const on=G.phase==='aim'||G.phase==='up'||G.phase==='down';$('meter').classList.toggle('on',on);if(!on)return;
+ const toX=m=>((m+8)/113*100)+'%',putt=G.ci===PUTTER,key=touchMode?'tap SWING':'Space or click';
+ $('mPow').style.display='block';$('mPow').style.left=toX(G.autoPow);
+ if(putt){$('mSnap').style.display='none';$('mSweet').style.display='none';
+  $('mMark').style.left=toX(G.phase==='up'?G.m:0);$('mFill').style.width=(Math.min(G.phase==='up'?G.m:G.autoPow,100)/113*100)+'%';
+  $('mTxt').textContent=G.phase==='up'?'Putting...':`Putt · ${G.pmax} yd · power is set for you · line up the dotted line, then ${key}`;
+  $('mLab').innerHTML='<span>AUTO PUTT</span><span></span><span></span>';return;}
+ const mm=G.phase==='down'?G.m+jitter():G.m;
+ $('mSnap').style.display='block';$('mSnap').style.left=toX(0);
+ const sw=sweetHalf()*(G.tutorial?1.6:1);$('mSweet').style.display='block';$('mSweet').style.left=toX(-sw);$('mSweet').style.width=(sw*2/113*100)+'%';
+ $('mMark').style.left=toX(G.phase==='aim'?0:mm);
+ const pw=G.phase==='down'?G.power:G.phase==='up'?G.m:0;$('mFill').style.width=(Math.min(pw,105)/113*100)+'%';
+ const best=Math.round(carryOf(G.ci,G.lie)*G.autoPow/100);
+ let t='';
+ if(G.phase==='aim')t=`${CLUBS[G.ci].n} · ${key} to start your swing`;
+ else if(G.phase==='up')t=`${Math.round(carryOf(G.ci,G.lie)*Math.min(G.m,100)/100)} yd · press when it hits the YELLOW line (${best} yd)`;
+ else t='Now press on the WHITE line to hit it straight!';
+ if(G.pressure>0.5)t='😰 Pressure · '+t;
  $('mTxt').textContent=t;
- $('mLab').innerHTML='<span>AUTO POWER</span><span></span><span>'+Math.round(G.autoPow)+'%</span>';
+ $('mLab').innerHTML='<span>◀ HOOK · SLICE ▶</span><span>🟡 BEST POWER</span><span>100%</span>';
 }
 function windArrow(){const d=aimDir(G.aim),f=G.wind.x*d.x+G.wind.z*d.z,r=G.wind.x*Math.cos(G.aim)+G.wind.z*Math.sin(G.aim);return Math.atan2(r,f)*180/Math.PI;}
 function updateHUD(){
@@ -1418,7 +1489,7 @@ function updateHUD(){
  $('sbTot').textContent=fmtPar(G.tp+(G.phase==='holed'||G.phase==='card'?0:0));$('sbStk').textContent=G.phase==='holed'||G.phase==='card'?G.strokes:G.strokes+1;
  const lie=G.phase==='flight'?'—':SURF_NAME[G.lie]||G.lie;
  $('shot').innerHTML=`<div class="cl">${CLUBS[G.ci].s} <span style="font-size:13px;opacity:.75">${CLUBS[G.ci].n}</span></div>
- <div class="ln"><span>${putt?'Putt':'Shot'}</span><b>${putt?G.pmax:Math.round(carryOf(G.ci,G.lie)*(G.autoPow||100)/100)} yd</b></div>
+ <div class="ln"><span>${putt?'Putt':'Full carry'}</span><b>${putt?G.pmax:Math.round(carryOf(G.ci,G.lie))} yd</b></div>
  <div class="ln"><span>To pin</span><b>${G.phase==='flight'?Math.round(dist2(G.ball.p,H.pin)):Math.round(G.D)} yd</b></div>
  <div class="ln"><span>Lie</span><b>${lie}</b></div>
  <div class="ln"><span>Wind</span><b>${G.wind.mph?`<span id="windA" style="transform:rotate(${windArrow()}deg)">⬆</span> ${G.wind.mph} mph`:'Calm'}</b></div>`;
@@ -1441,12 +1512,12 @@ function renderControls(){
  document.querySelectorAll('#acts .ab2').forEach(b=>b.textContent=lab[b.dataset.a]);
  if(G.phase==='drive'){el.innerHTML=`<div class="ct">GOLF CART</div><div class="r"><kbd>W / S</kbd><span>Gas / brake + reverse</span></div><div class="r"><kbd>A / D</kbd><span>Steer left / right</span></div><div class="r"><kbd>E / SPACE</kbd><span>Get out when you reach your ball</span></div><div class="r"><kbd>TAB</kbd><span>Leaderboard</span></div><div class="r"><kbd>ESC</kbd><span>Pause</span></div><div class="r" style="color:#d9ff8a;font-weight:800;margin-top:7px">▶ Drive to your ball (white dot on the map). No carts in the water!</div>`;return;}
  const putt=G.ci===PUTTER;let now='';
- if(G.phase==='aim')now=putt?'Line up the dotted line with the hole, then hit':'Aim at the white ring, then hit';else if(G.phase==='flight')now='Hold SPACE to speed up';else now='';
+ if(G.phase==='aim')now=putt?'Line up the dotted line with the hole, then putt':'Aim at the white ring, then press SPACE';else if(G.phase==='up')now='Press SPACE on the yellow line';else if(G.phase==='down')now='Press SPACE on the white line';else if(G.phase==='flight')now='Hold SPACE to speed up';else now='';
  el.innerHTML=`<div class="ct">CONTROLS</div>
  <div class="r"><kbd>A / D</kbd><span>Aim left / right (hold Shift for fine aim)</span></div>
  <div class="r"><kbd>DRAG MOUSE</kbd><span>Aim (or A / D)</span></div>
  <div class="r"><kbd>W / S</kbd><span>Change club</span></div>
- <div class="r"><kbd>SPACE / CLICK</kbd><span>${putt?'Putt':'Hit'} · power is set for you</span></div>
+ <div class="r"><kbd>SPACE / CLICK</kbd><span>${putt?'Putt (power is set for you)':'1) start 2) stop on yellow 3) stop on white'}</span></div>
  <div class="r"><kbd>V</kbd><span>Overhead view</span></div>
  <div class="r"><kbd>TAB</kbd><span>Leaderboard</span></div>
  <div class="r"><kbd>ESC</kbd><span>Pause</span></div>
@@ -1456,7 +1527,7 @@ function clubChange(dir){
  if(!G||G.phase!=='aim')return;
  if(G.ci===PUTTER){if(G.lie==='green')return;G.ci=10;}
  else{let ni=G.ci+dir;if(ni<0)ni=0;if(ni>10){ni=G.lie==='green'||G.lie==='fringe'||G.D<40?PUTTER:10;}if(ni===0&&G.lie!=='tee')ni=0;G.ci=ni;}
- sfx.pop();placeGolfer();updateAim();updateHUD();renderControls();
+ sfx.pop();placeGolfer();updateAim();updateHUD();renderControls();tutEvent('club');
 }
 function openPause(){if(!inGame||!G||G.phase==='card')return;paused=true;
  $('pause').innerHTML=`<div class="card" style="text-align:center"><h2>PAUSED</h2><div class="mt">${escH(G.ev.name)} · Hole ${G.hi+1} · ${fmtPar(G.tp)}</div>
@@ -1484,7 +1555,7 @@ addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='Space'||e.code==='E
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;});
 let mdrag=null;
 canvas.addEventListener('mousedown',e=>{if(e.button===0&&inGame&&G&&!paused)mdrag={x:e.clientX,moved:0};});
-addEventListener('mousemove',e=>{if(!mdrag||!G)return;const dx=e.clientX-mdrag.x;mdrag.x=e.clientX;mdrag.moved+=Math.abs(dx);if(G.phase==='aim'&&dx){G.aim+=dx*(G.ci===PUTTER?0.0012:0.0028);placeGolfer();updateAim();}});
+addEventListener('mousemove',e=>{if(!mdrag||!G)return;const dx=e.clientX-mdrag.x;mdrag.x=e.clientX;mdrag.moved+=Math.abs(dx);if(G.phase==='aim'&&dx){G.aim+=dx*(G.ci===PUTTER?0.0012:0.0028);placeGolfer();updateAim();tutEvent('aim',Math.abs(dx*0.0028));}});
 addEventListener('mouseup',e=>{if(!mdrag)return;const m=mdrag;mdrag=null;if(m.moved<6&&inGame&&G&&!paused)swingPress();});
 addEventListener('touchstart',()=>{if(!touchMode){touchMode=true;document.body.classList.add('touch');}},{passive:true,capture:true});
 document.querySelectorAll('#acts .ab2').forEach(bt=>{
