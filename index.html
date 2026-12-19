@@ -153,6 +153,15 @@ html,body{background:#0b1f14}
 #mPow{position:absolute;top:-12px;bottom:-12px;width:7px;margin-left:-3px;background:#ffd166;border-radius:3px;box-shadow:0 0 10px #ffd166,0 0 0 2px #2a1200;display:none}
 #mMark{position:absolute;top:-10px;bottom:-10px;width:6px;margin-left:-3px;background:#fff;border:2px solid #062611;border-radius:3px}
 #mLab{display:flex;justify-content:space-between;font-size:11px;font-weight:800;margin-top:4px;opacity:.85;text-shadow:0 1px 3px #000}
+.mrow{display:flex;align-items:center;gap:8px;margin-top:7px}.ml{width:52px;font-size:11px;font-weight:900;letter-spacing:1px;text-align:right;text-shadow:0 1px 3px #000}.mv{width:78px;font-size:12px;font-weight:900;color:#d9ff8a;text-shadow:0 1px 3px #000}
+.bar2{position:relative;flex:1;height:22px;border-radius:11px;background:rgba(10,30,18,.92);border:2px solid rgba(255,255,255,.7);box-shadow:0 4px 12px rgba(0,0,0,.5);transition:opacity .2s}.bar2.dim{opacity:.45}
+#pFill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:9px;background:linear-gradient(90deg,#2bb24c,#d9ff8a 75%,#ff7a45)}
+#p100{position:absolute;left:95.2%;top:0;bottom:0;width:2px;background:rgba(255,255,255,.35)}
+#pBest{position:absolute;top:-8px;bottom:-8px;width:7px;margin-left:-3px;background:#ffd166;border-radius:3px;box-shadow:0 0 10px #ffd166,0 0 0 2px #2a1200}
+#aBar{background:linear-gradient(90deg,rgba(255,90,90,.35),rgba(10,30,18,.92) 30% 70%,rgba(255,90,90,.35))}
+#aSweet{position:absolute;top:0;bottom:0;background:rgba(255,255,255,.3)}
+#aCenter{position:absolute;left:50%;top:-6px;bottom:-6px;width:4px;margin-left:-2px;background:#fff;border-radius:2px}
+.mk{position:absolute;top:-9px;bottom:-9px;width:6px;margin-left:-3px;background:#fff;border:2px solid #062611;border-radius:3px}
 #mTxt{text-align:center;font-weight:900;font-size:14px;margin-bottom:6px;text-shadow:0 2px 4px #000}
 #ctl{position:absolute;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:280px;background:rgba(6,20,12,.86);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 12px;font-size:13px;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 #ctl .ct{font-size:10px;font-weight:900;letter-spacing:2px;color:#d9ff8a;margin-bottom:6px}
@@ -179,32 +188,6 @@ body.touch #lbMini{display:none}
 #tut .tb{display:flex;justify-content:space-between;align-items:center;font-size:11px;opacity:.85}
 #tut button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;padding:3px 8px;font:700 11px system-ui,sans-serif;cursor:pointer}
 #tut.pop{animation:tp .35s}@keyframes tp{0%{transform:translateX(-50%) scale(.9)}100%{transform:translateX(-50%) scale(1)}}
-/* ===== per-game theme ===== */
-html,body{background:#0e2a1c;font-family:Georgia,'Times New Roman',serif}
-.screen{background:linear-gradient(180deg,rgba(10,32,22,.85),rgba(10,32,22,.95))}
-.logo{font-style:normal;font-weight:700;letter-spacing:6px;text-transform:uppercase;background:linear-gradient(180deg,#f5efe0,#d9b75a);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 3px 0 #06160e)}
-.sub{color:#d9b75a;letter-spacing:8px}
-.btn{border-radius:4px;background:#f5efe0;color:#0e2a1c;border:1px solid #d9b75a;box-shadow:0 3px 0 #8a7232;font-family:Georgia,serif;letter-spacing:2px;font-weight:700}
-.btn:active{box-shadow:0 1px 0 #8a7232}
-.btn.green{background:#d9b75a;color:#0e2a1c;box-shadow:0 3px 0 #6e5a22}
-.btn.alt{background:transparent;color:#f5efe0;border:1px solid rgba(245,239,224,.45);box-shadow:none}
-.card{border-radius:3px;background:rgba(245,239,224,.05);border:1px solid rgba(245,239,224,.22);border-top:3px solid #d9b75a}
-h2{font-style:normal;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#f5efe0}
-h3{font-family:Georgia,serif;color:#d9b75a;opacity:1;font-style:italic;text-transform:none;letter-spacing:1px;font-size:14px}
-.ovr{border-radius:3px;border:1px solid #d9b75a;background:rgba(217,183,90,.12)}
-.ovr b{color:#f5efe0;font-family:Georgia,serif}
-.bar{border-radius:0;height:6px}.bar i{background:#d9b75a}
-.jn{border-radius:50%;border:2px solid #d9b75a}
-.opt{border-radius:3px}.opt.sel{border-color:#d9b75a;background:rgba(217,183,90,.14)}
-.tag{border-radius:2px;border-color:#d9b75a;color:#f5efe0;background:rgba(217,183,90,.18)}
-.big{font-style:normal;font-family:Georgia,serif}
-@media (min-width:900px){
- #hub.show{flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:0 14px;padding-left:max(14px,calc(50% - 480px));padding-right:max(14px,calc(50% - 480px))}
- #hub>.card{max-width:none;flex:1 1 400px}
- #hub>.btn,#hub>.row{flex:1 1 100%}
- #hub>.row{display:flex;justify-content:center}
- #hub>.btn.red{flex:0 0 auto;min-width:200px}
-}
 </style>
 </head>
 <body>
@@ -236,6 +219,7 @@ h3{font-family:Georgia,serif;color:#d9b75a;opacity:1;font-style:italic;text-tran
 <div id="train" class="screen"></div>
 <div id="statsS" class="screen"></div>
 <div id="settingsS" class="screen"></div>
+<div id="shopS" class="screen"></div>
 <div id="info" class="screen"></div>
 
 <div id="hud">
@@ -251,7 +235,10 @@ h3{font-family:Georgia,serif;color:#d9b75a;opacity:1;font-style:italic;text-tran
   <div id="flash"></div>
   <div class="hint" id="hint"></div>
   <div id="tut"><div class="tt">🎓 COACH</div><div id="tutTx"></div><div class="tb"><span id="tutN"></span><button onclick="skipTutorial()">Skip tutorial</button></div></div>
-  <div id="meter"><div id="mTxt"></div><div id="mBar"><div id="mSweet"></div><div id="mFill"></div><div id="mSnap"></div><div id="mPow"></div><div id="mMark"></div></div><div id="mLab"><span>◀ HOOK · SLICE ▶</span><span>POWER</span><span>100%</span></div></div>
+  <div id="meter"><div id="mTxt"></div>
+   <div class="mrow"><span class="ml">POWER</span><div id="pBar" class="bar2"><div id="pFill"></div><div id="p100"></div><div id="pBest"></div><div id="pMark" class="mk"></div></div><span id="pVal" class="mv"></span></div>
+   <div class="mrow"><span class="ml">AIM</span><div id="aBar" class="bar2"><div id="aSweet"></div><div id="aCenter"></div><div id="aMark" class="mk"></div></div><span id="aVal" class="mv"></span></div>
+  </div>
   <div id="shot"></div>
   <div id="ctl"></div>
   <div id="acts">
@@ -284,30 +271,18 @@ const SCHOOLS=[
  {name:'Southport Mariners',short:'Southport',abbr:'SPM',color:'#b91c1c',alt:'#f2f2f2'}
 ];
 const PROGRAMS=[
- {name:'Palm Coast University',short:'Palm Coast',abbr:'PCU',color:'#0e7490',alt:'#fde047',tier:5,vibe:'Home course hosts a pro event every spring'},
- {name:'Oak Valley State',short:'Oak Valley',abbr:'OVS',color:'#14532d',alt:'#facc15',tier:5,vibe:'Six national titles, a 36-hole campus course'},
- {name:'Desert Pines University',short:'Desert Pines',abbr:'DPU',color:'#7c2d12',alt:'#fed7aa',tier:5,vibe:'Desert target golf, perfect weather all year'},
- {name:'Augustine Hall University',short:'Augustine Hall',abbr:'AHU',color:'#4c1d95',alt:'#e9d5ff',tier:5,vibe:'Old private school, famous alumni on tour'},
- {name:'Pacific Bluffs University',short:'Pacific Bluffs',abbr:'PBU',color:'#78350f',alt:'#fef3c7',tier:5,vibe:'Cliffside links course, wind every single day'},
- {name:'Bayou Lakes State',short:'Bayou Lakes',abbr:'BLS',color:'#334155',alt:'#cbd5e1',tier:5,vibe:'Humid, loud, and full of future tour players'},
- {name:'Northern Lakes College',short:'Northern Lakes',abbr:'NLC',color:'#c2410c',alt:'#1c1917',tier:4,vibe:'Snow until April, indoor sim center all winter'},
- {name:'Magnolia Tech',short:'Magnolia',abbr:'MTE',color:'#1e40af',alt:'#e2e8f0',tier:4,vibe:'Southern charm and lightning-fast greens'},
- {name:'Summit Ridge University',short:'Summit Ridge',abbr:'SRU',color:'#9a3412',alt:'#fafaf9',tier:4,vibe:'Mountain golf, the ball flies 10% farther'},
- {name:'Heritage A&M',short:'Heritage',abbr:'HA&',color:'#2563eb',alt:'#ffffff',tier:4,vibe:'Proud HBCU program with a historic home course'},
- {name:'Tidewater University',short:'Tidewater',abbr:'TUN',color:'#065f46',alt:'#a7f3d0',tier:4,vibe:'Marsh holes, alligators, firm fairways'},
- {name:'Kingsbury College',short:'Kingsbury',abbr:'KCO',color:'#86198f',alt:'#fae8ff',tier:4,vibe:'Tiny Ivy-style school with a legendary coach'},
- {name:'Prairie State',short:'Prairie',abbr:'PST',color:'#b45309',alt:'#111827',tier:3,vibe:'Windy plains course teaches you to flight the ball low'},
- {name:'Coastal Bay College',short:'Coastal Bay',abbr:'CBC',color:'#0f172a',alt:'#f59e0b',tier:3,vibe:'Beach campus, links-style practice holes'},
- {name:'Iron Hills University',short:'Iron Hills',abbr:'IHU',color:'#be123c',alt:'#fde68a',tier:3,vibe:'Blue-collar team that grinds out every round'},
- {name:'Valor Air Force Academy',short:'Valor',abbr:'VAF',color:'#047857',alt:'#fefce8',tier:3,vibe:'Service academy: 6am tee times, perfect discipline'},
- {name:'Cactus Flats State',short:'Cactus Flats',abbr:'CFS',color:'#6d28d9',alt:'#fde047',tier:3,vibe:'Desert muni course, cheap range balls, endless practice'},
- {name:'Harborlight University',short:'Harborlight',abbr:'HUN',color:'#0369a1',alt:'#fef9c3',tier:3,vibe:'Lighthouse on the 18th hole, foggy mornings'},
- {name:'Riverbend College',short:'Riverbend',abbr:'RCO',color:'#a16207',alt:'#1c1917',tier:2,vibe:'Small program, chance to play right away'},
- {name:'Copper Canyon State',short:'Copper Canyon',abbr:'CCS',color:'#991b1b',alt:'#e5e7eb',tier:2,vibe:'Canyon course with crazy elevation changes'},
- {name:'Bayside College',short:'Bayside',abbr:'BCO',color:'#155e75',alt:'#f0abfc',tier:2,vibe:'Nine-hole home course, big heart'},
- {name:'Juniper Junior College',short:'Juniper JC',abbr:'JJC',color:'#3f6212',alt:'#ecfccb',tier:2,vibe:'Two-year school: post scores, then transfer up'},
- {name:'Lakeshore Christian College',short:'Lakeshore',abbr:'LCC',color:'#9f1239',alt:'#f5f5f5',tier:2,vibe:'Quiet lake campus, coach caddies for you'},
- {name:'Timberline Tech',short:'Timberline',abbr:'TTE',color:'#1d4ed8',alt:'#f8fafc',tier:2,vibe:'Brand-new program looking for its first star'}
+ {name:'Palm Coast University',short:'Palm Coast',abbr:'PCU',color:'#0f766e',alt:'#fef3c7',tier:5},
+ {name:'Oak Valley State',short:'Oak Valley',abbr:'OVS',color:'#7f1d1d',alt:'#f5f5f5',tier:5},
+ {name:'Desert Pines University',short:'Desert Pines',abbr:'DPU',color:'#c2410c',alt:'#1c1917',tier:5},
+ {name:'Northern Lakes College',short:'Northern Lakes',abbr:'NLC',color:'#1e3a8a',alt:'#fbbf24',tier:4},
+ {name:'Magnolia Tech',short:'Magnolia',abbr:'MGT',color:'#9d174d',alt:'#fce7f3',tier:4},
+ {name:'Summit Ridge University',short:'Summit Ridge',abbr:'SRU',color:'#334155',alt:'#cbd5e1',tier:4},
+ {name:'Prairie State',short:'Prairie',abbr:'PRS',color:'#78350f',alt:'#fef3c7',tier:3},
+ {name:'Coastal Bay College',short:'Coastal Bay',abbr:'CBC',color:'#0369a1',alt:'#e0f2fe',tier:3},
+ {name:'Iron Hills University',short:'Iron Hills',abbr:'IHU',color:'#374151',alt:'#f59e0b',tier:3},
+ {name:'Riverbend College',short:'Riverbend',abbr:'RBC',color:'#14532d',alt:'#facc15',tier:2},
+ {name:'Copper Canyon State',short:'Copper Canyon',abbr:'CCS',color:'#9a3412',alt:'#fafaf9',tier:2},
+ {name:'Bayside College',short:'Bayside',abbr:'BYC',color:'#2563eb',alt:'#ffffff',tier:2}
 ];
 const SPONSORS=[
  {name:'Rush Golf',short:'Rush Golf',abbr:'RSH',color:'#16a34a',alt:'#f0fdf4'},
@@ -350,8 +325,9 @@ const GRAV=10.7,DRAG=0.0026;
 function simCarry(v,ang){let x=0,y=0,vx=v*Math.cos(ang),vy=v*Math.sin(ang);const dt=1/120;for(let i=0;i<4000;i++){const s=Math.hypot(vx,vy);vx+=-DRAG*s*vx*dt;vy+=(-GRAV-DRAG*s*vy)*dt;x+=vx*dt;y+=vy*dt;if(y<0&&vy<0)return x;}return x;}
 function speedFor(carry,ang){let lo=1,hi=220;for(let i=0;i<34;i++){const m=(lo+hi)/2;if(simCarry(m,ang)<carry)lo=m;else hi=m;}return (lo+hi)/2;}
 
-let settings={cam:'close',sens:2,sound:true,diff:'normal',holes:6};
+let settings={cam:'close',sens:2,sound:true,diff:'normal',holes:9,v2:true};
 try{const s=JSON.parse(localStorage.getItem(SET_KEY)||'null');if(s)settings=Object.assign(settings,s);}catch(e){}
+function migrateSettings(){if(!settings.v2){settings.v2=true;if(settings.holes===6||settings.holes===3)settings.holes=9;}}migrateSettings();
 function saveSettings(){try{localStorage.setItem(SET_KEY,JSON.stringify(settings));}catch(e){}save();}
 let career=null,slots={PWR:null,SHT:null,WIZ:null},activePos=null;
 /* ---- accounts: same username + PIN as the other Rush games ---- */
@@ -445,7 +421,7 @@ function byeWeek(){
 function nextLabel(){return career.inPost?career.postList[career.postRound]:`Event ${career.week+1} of ${career.schedule.length}`;}
 
 /* ================= SCREENS ================= */
-const SCREENS=['login','title','create','hub','train','statsS','settingsS','info'];
+const SCREENS=['login','title','create','hub','train','statsS','settingsS','info','shopS'];
 let inGame=false;
 function showScreen(id){SCREENS.forEach(s=>$(s).classList.toggle('show',s===id));if(id)$(id).scrollTop=0;}
 function goHub(){try{window.top.location.href=HUB_URL;}catch(e){location.href=HUB_URL;}}
@@ -476,7 +452,7 @@ $('lform').addEventListener('submit',async e=>{
   user=res.name;pin=p;cloud=true;
   let c=res.career||null;
   if(res.grNew){const loc=lsGet(userKey(user));if(loc&&loc.career)c=loc.career;}
-  if(res.settings&&Object.keys(res.settings).length)settings=Object.assign(settings,res.settings);
+  if(res.settings&&Object.keys(res.settings).length){settings=Object.assign(settings,res.settings);migrateSettings();}
   return signedIn(c,res.new?'Account made! It works in all your Rush games.':'Welcome, '+user+'!',res.grNew&&!!c);
  }
  if(res&&res.err==='wrong')return bad('Username taken / wrong PIN');
@@ -555,7 +531,7 @@ function startCareer(){
  cr.ok=false;
  newCareer(name,cr.pos,nick,cr.gym);
  showInfo(`<h2>WELCOME TO THE TEAM</h2><div class="card"><div class="pl"><div class="jn" style="background:${career.team.color};color:${career.team.alt}">${career.pos}</div><div><div class="nm">${escH(name)}</div><div class="mt">${nick?`"${escH(nick)}" · `:''}${POS_INFO[career.pos][0]} · ${career.team.name}</div></div><div class="ovr"><b>${ovr()}</b><span>OVR</span></div></div></div>
- <div class="card" style="font-size:14px;line-height:1.5">You're 15 and you caddie at Briar Ridge Country Club for $40 a bag. You can't afford a membership, but Mr. Odell the caddie master lets caddies play on Monday mornings.<br><br>🏫 <b>High School</b> → 4 seasons, start on JV, chase the State Championship<br>🎓 <b>College</b> → the NCAA Championship, then turn pro<br>🏆 <b>Pro Tour</b> → sponsors, majors, the Hall of Fame</div>
+ <div class="card" style="font-size:14px;line-height:1.5">You're a 15-year-old freshman with a hand-me-down bag of clubs. Play well, make birdies and earn skill points to train.<br><br>🏫 <b>High School</b> → 4 seasons, start on JV, chase the State Championship<br>🎓 <b>College</b> → the NCAA Championship, then turn pro<br>🏆 <b>Pro Tour</b> → sponsors, majors, the Hall of Fame</div>
  <button class="btn green" onclick="showHub()">Let's Go</button>`);
 }
 function showHub(){
@@ -563,18 +539,18 @@ function showHub(){
  const sb=pendingStory();if(sb)return showStory(sb);
  const c=career,o=nextOpp(),lg=c.lastGame;
  $('hub').innerHTML=`
- <div class="card"><div class="pl"><div class="jn" style="background:${c.team.color};color:${c.team.alt}">${c.pos}</div><div><div class="nm">${escH(c.name)}</div><div class="mt">${c.nick?`"${escH(c.nick)}" · `:''}${POS_INFO[c.pos][0]} · ${yearLabel()} · Age ${c.age}</div><div class="mt"><span class="dot" style="background:${c.team.color}"></span>${c.team.name}${c.stage==='EL'?` <span class="stars">${'★'.repeat(c.team.tier)}</span>`:''}</div></div><div class="ovr"><b>${ovr()}</b><span>OVR</span></div></div></div>
+ <div class="card"><div class="pl"><div class="jn" style="background:${c.team.color};color:${c.team.alt}">${c.pos}</div><div><div class="nm">${escH(c.name)}</div><div class="mt">${c.nick?`"${escH(c.nick)}" · `:''}${POS_INFO[c.pos][0]} · ${yearLabel()} · Age ${c.age}</div><div class="mt"><span class="dot" style="background:${c.team.color}"></span>${c.team.name}${c.stage==='EL'?` <span class="stars">${'★'.repeat(c.team.tier)}</span>`:''}</div></div><div class="ovr"><b>${effOvr()}</b><span>OVR</span></div></div></div>
  <div class="card"><h3>${c.inPost?'🏆 Postseason':STAGES[c.stage].label+' Season'} · ${c.record.w} W · ${c.record.t10} top 10</h3>
  ${o.bye?`<div class="next">${nextLabel()}: ⛳ PRACTICE WEEK</div><div class="mt">No event this week. Hit the range and train.</div>`:`<div class="next">${nextLabel()}: ${o.major?'👑 ':''}${escH(o.name)}</div><div class="mt">${escH(o.course)} · ${settings.holes} holes · 30 player field${o.major?' · <b class="gold">MAJOR</b>':''}${c.inPost&&!isFinal()?' · Top 10 advance':''}${c.inPost&&isFinal()?' · Win it all':''}</div>`}
  ${!o.bye&&c.rival&&c.rival[c.stage]?`<div class="rv" style="margin:2px 0 4px">🔥 ${RIVAL} is in the field (you lead ${c.rivalW||0}-${c.rivalL||0})</div>`:''}
- ${o.bye?'':`<div class="mt">Field strength <b>${Math.round(oppBase(c.stage))}</b> · You <b>${ovr()}</b></div>`}
+ ${o.bye?'':`<div class="mt">Field strength <b>${Math.round(oppBase(c.stage)+3)}</b> · You <b>${effOvr()}</b>${gearScore()?' (with gear)':''}</div>`}
  ${lg?`<div class="mt" style="margin-top:8px">Last event: <b class="${lg.place===1?'win':lg.place<=10?'gold':''}">${lg.pos}</b> (${lg.tp}) at ${escH(lg.name)}</div>`:''}</div>
  <div class="card"><h3>Team Spot</h3><div class="next">${roleName()}</div>${isTop()?'<div class="mt">You\'re the top player. Everyone watches you tee off.</div>':`<div class="bar" style="margin:8px 0 6px"><i style="width:${c.trust||0}%"></i></div><div class="mt">Coach trust <b>${c.trust||0}/100</b> · Next: <b>${ROLES[c.stage][c.role+1]}</b></div><div class="mt" style="margin-top:4px">Make birdies and finish high to earn trust. Higher spots mean tougher fields and more skill points.</div>`}</div>
  ${o.bye?`<button class="btn green" onclick="byeWeek()">⛳ Take the Practice Week</button>`:`<button class="btn green" onclick="startGame(false)">🏌️ Play Event</button>`}
  <div class="row">${o.bye?'':`<button class="btn alt small" style="min-width:122px" onclick="simGame()">⏩ Sim Event</button>`}<button class="btn alt small" style="min-width:122px" onclick="showTrain()">💪 Training${c.sp?`<span class="spb">${c.sp}</span>`:''}</button></div>
- <div class="row"><button class="btn alt small" style="min-width:122px" onclick="showStats()">📊 Career</button><button class="btn alt small" style="min-width:122px" onclick="showLookEditor(true)">🧢 My Look</button></div>
+ <div class="row"><button class="btn alt small" style="min-width:122px" onclick="showShop()">🛒 Pro Shop</button><button class="btn alt small" style="min-width:122px" onclick="showStats()">📊 Career</button></div><div class="row"><button class="btn alt small" style="min-width:122px" onclick="showLookEditor(true)">🧢 My Look</button></div>
  <div class="row"><button class="btn alt small" style="min-width:122px" onclick="showSettings('hub')">⚙️ Settings</button><button class="btn alt small" style="min-width:122px" onclick="startGame(true)">🎓 Tutorial</button></div>
- ${c.stage==='PRO'?`<div class="card" style="text-align:center"><div class="mt">Sponsor deal: <b class="gold">$${c.salary.toFixed(1)}M</b>/yr · Career earnings <b class="gold">$${c.money.toFixed(1)}M</b> · Majors: <b class="gold">${majors(c)}</b></div></div>`:''}
+ <div class="card" style="text-align:center"><div class="mt">💰 Bank <b class="gold">${fmtMoney(c.money)}</b>${c.stage==='PRO'?` · Sponsor deal <b class="gold">$${c.salary.toFixed(1)}M</b>/yr · Majors <b class="gold">${majors(c)}</b>`:''}${gearScore()?` · Gear <b class="gold">+${gearScore()}</b>`:''}</div></div>
  <div class="row"><button class="btn alt small" style="min-width:122px" onclick="showTitle()">Main Menu</button><button class="btn alt small" style="min-width:122px" onclick="goHub()">🎮 My Games</button></div>
  ${c.stage==='PRO'?`<button class="btn red small" onclick="confirmRetire()">Retire</button>`:''}`;
  showScreen('hub');
@@ -608,12 +584,12 @@ function showSettings(back){
  if(back)settingsBack=back;
  const opt=(k,v,l)=>`<div class="opt ${settings[k]===v?'sel':''}" onclick="settings.${k}=${JSON.stringify(v)};saveSettings();showSettings()"><b>${l}</b></div>`;
  $('settingsS').innerHTML=`<h2>SETTINGS</h2>
- <div class="card"><h3>Holes per Event</h3><div class="opts">${opt('holes',3,'3 Holes')}${opt('holes',6,'6 Holes')}${opt('holes',9,'9 Holes')}</div><div class="mt" style="margin-top:6px">Everyone in the field plays the same number of holes. Changes start with your next event.</div></div>
+ <div class="card"><h3>Holes per Event</h3><div class="opts">${opt('holes',6,'6 Holes')}${opt('holes',9,'9 Holes')}${opt('holes',18,'18 Holes')}</div><div class="mt" style="margin-top:6px">Everyone in the field plays the same number of holes. Changes start with your next event.</div></div>
  <div class="card"><h3>Camera</h3><div class="opts">${opt('cam','close','Close')}${opt('cam','far','Far')}</div></div>
  <div class="card"><h3>Difficulty</h3><div class="opts">${opt('diff','easy','Easy')}${opt('diff','normal','Normal')}${opt('diff','hard','Hard')}</div></div>
  <div class="card"><h3>Sound</h3><div class="opts">${opt('sound',true,'On')}${opt('sound',false,'Off')}</div></div>
- <div class="card"><h3>Controls</h3><div class="mt" style="line-height:1.6">⌨️ Drag the mouse or A/D aim (hold Shift for fine aim) · W/S change club · Space or click to hit · V overhead view · Tab leaderboard · Esc pause<br>Swing: press 1) to start, 2) when the bar hits the YELLOW line (best power for the white ring), 3) when the marker comes back to the WHITE line to hit it straight. Putts: power is set for you, just line up the dotted line and press once. Replay the tutorial anytime from the career menu.<br>🛺 Between shots, drive the cart to your ball: W/S gas and reverse, A/D steer, E to get out.<br>📱 Buttons for aim, club, view and swing</div></div>
- <div class="card"><h3>Events</h3><div class="mt" style="line-height:1.6">Every event is a ${settings.holes}-hole stroke play round against a 30-player field. Lowest score wins. Ties for the win go to a playoff. Water and out of bounds cost a penalty stroke.</div></div>
+ <div class="card"><h3>Controls</h3><div class="mt" style="line-height:1.6">⌨️ Drag the mouse or A/D aim (hold Shift for fine aim) · W/S change club · Space or click to hit · V overhead view · Tab leaderboard · Esc pause<br>Swing: press 1) to start, 2) when the POWER bar hits the YELLOW line (best power for the white ring), 3) when the marker on the AIM bar is in the WHITE center. Putts use the same two bars: line up the dotted line first. Replay the tutorial anytime from the career menu.<br>🛺 Between shots, drive the cart to your ball: W/S gas and reverse, A/D steer, E to get out.<br>📱 Buttons for aim, club, view and swing</div></div>
+ <div class="card"><h3>Events</h3><div class="mt" style="line-height:1.6">Every event is a ${settings.holes}-hole stroke play round against a 30-player field. Lowest score wins. Ties for the win go to a playoff. Water costs a stroke and drops you 5 ft from where it went in. Out of bounds costs a stroke and you replay from the same spot.</div></div>
  ${settingsBack==='hub'?`<button class="btn red small" onclick="askConfirm('Delete this career forever?','Delete',()=>{delNow()})">Delete Career</button>`:''}
  <button class="btn" onclick="${settingsBack==='hub'?'showHub()':'showTitle()'}">Back</button>`;
  showScreen('settingsS');
@@ -622,56 +598,76 @@ function delNow(){const k=career.pos;slots[k]=null;career=null;activePos=null;if
 function showInfo(html){$('info').innerHTML=html;showScreen('info');}
 function toast(t,ms){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),ms||2600);}
 
+/* ================= PRO SHOP ================= */
+const GEAR=[
+ {k:'driver',n:'Driver',icon:'🏌️',fx:{pow:1,acc:0.5},desc:'More distance and straighter tee shots'},
+ {k:'irons',n:'Irons',icon:'⛳',fx:{irn:1},desc:'Bigger sweet spot on approach shots'},
+ {k:'wedges',n:'Wedges',icon:'🪃',fx:{shg:1},desc:'Better chips, pitches and bunker shots'},
+ {k:'putter',n:'Putter',icon:'🎯',fx:{put:1},desc:'Steadier putts and a longer read line'},
+ {k:'ball',n:'Golf Balls',icon:'⚪',fx:{pow:0.4,men:0.6},desc:'A little extra distance and calmer nerves'},
+ {k:'cart',n:'Golf Cart',icon:'🛺',fx:{},desc:'+8% cart top speed per level'}];
+const GEAR_TIERS=[{n:'Stock',b:0,p:0},{n:'Club Level',b:3,p:0.005},{n:'Pro Level',b:6,p:0.04},{n:'Tour Level',b:9,p:0.4},{n:'Elite',b:12,p:2},{n:'Legendary',b:15,p:6}];
+function gearOf(c){c=c||career;c.gear=c.gear||{};return c.gear;}
+function gearBonus(k,c){const g=gearOf(c);let b=0;for(const it of GEAR)if(it.fx[k])b+=GEAR_TIERS[g[it.k]||0].b*it.fx[k];return Math.round(b);}
+function A(k){return Math.min(110,career.attrs[k]+gearBonus(k));}
+function effAttrs(){const o={};for(const k in ATTR_NAMES)o[k]=A(k);return o;}
+function effOvr(c){c=c||career;let s=0;for(const k in OVR_W[c.pos])s+=Math.min(110,c.attrs[k]+gearBonus(k,c))*OVR_W[c.pos][k];return Math.round(s);}
+function gearScore(){return effOvr()-ovr();}
+function showShop(){
+ const c=career,g=gearOf();
+ $('shopS').innerHTML=`<h2>🛒 PRO SHOP</h2><div class="card" style="text-align:center"><div class="mt">Your bank</div><div class="big gold" style="font-size:34px">${fmtMoney(c.money)}</div><div class="mt">Earn money from every event (sponsor bonuses as an amateur, prize money as a pro). Better gear boosts your skills on the course.</div></div>
+ ${GEAR.map(it=>{const lv=g[it.k]||0,nx=GEAR_TIERS[lv+1],fx=Object.keys(it.fx).map(k=>ATTR_NAMES[k]).join(', ');
+  return `<div class="card"><div style="display:flex;align-items:center;gap:10px"><div style="font-size:30px">${it.icon}</div><div style="flex:1"><div class="nm" style="font-size:17px">${it.n} · <span class="gold">${GEAR_TIERS[lv].n}</span></div><div class="mt">${it.desc}${fx?` (${fx})`:''}</div>
+  <div class="mt">${'■'.repeat(lv)}${'□'.repeat(GEAR_TIERS.length-1-lv)}${lv&&it.k!=='cart'?` · +${GEAR_TIERS[lv].b} now`:''}</div></div>
+  ${nx?`<button class="btn small ${c.money>=nx.p?'green':'alt'}" style="min-width:110px;margin:0" ${c.money>=nx.p?'':'disabled'} onclick="buyGear('${it.k}')">${nx.n}<br>${fmtMoney(nx.p)}</button>`:'<b class="gold">MAXED</b>'}</div></div>`;}).join('')}
+ <button class="btn" onclick="showHub()">Back</button>`;
+ showScreen('shopS');
+}
+function buyGear(k){const c=career,g=gearOf(),lv=g[k]||0,nx=GEAR_TIERS[lv+1];if(!nx||c.money<nx.p)return;c.money-=nx.p;g[k]=lv+1;save();sfx.cheer();toast(`New ${GEAR.find(x=>x.k===k).n}: ${nx.n}!`);const st=$('shopS').scrollTop;showShop();$('shopS').scrollTop=st;}
+
 /* ================= STORY ================= */
 function bump(c,k,n){c.attrs[k]=clamp(c.attrs[k]+n,10,99);}
-function setOvrTo(c,target){const cur=ovr(c);if(cur<=0)return;const f=target/cur;for(const k in c.attrs)c.attrs[k]=clamp(Math.round(c.attrs[k]*f),5,99);let tries=0;while(ovr(c)!==target&&tries++<40){const dir=ovr(c)<target?1:-1;for(const k of POS_ATTRS[c.pos].slice(0,3))c.attrs[k]=clamp(c.attrs[k]+dir,5,99);}}
 function bumpTop(c,count,n){POS_ATTRS[c.pos].slice(0,count).forEach(k=>bump(c,k,n));}
 function setRival(c,st){c.rival=c.rival||{};c.rival[st]=true;}
 const STORY=[
- {id:'g_hs1',when:c=>c.stage==='HS'&&c.year===1&&c.week===0,speaker:'Mr. Odell, caddie master',title:'The Caddie Shack',
-  text:c=>`Mr. Odell has run the caddie shack at Briar Ridge for 38 years. He's seen you hit balls behind the maintenance barn.<br><br>"Doc Whitfield coaches the high school team. I told him about you," he says. "He put you on JV. That's a start."<br><br><b>Shoot low scores to move up the lineup.</b>`,
-  choices:[{label:'Carry double bags all summer',res:'Twice the money. You buy real wedges with tips.',fx:c=>{bump(c,'shg',2);bump(c,'irn',1);return '+2 Short Game, +1 Iron Play';}},
-           {label:'Study every green you caddie',res:'You learn every slope at Briar Ridge by heart.',fx:c=>{bump(c,'put',2);bump(c,'men',1);return '+2 Putting, +1 Mental';}}]},
- {id:'g_hs1rival',when:c=>c.stage==='HS'&&c.year===1&&c.week===2,speaker:'On the 18th green',title:'The Member\'s Son',
-  text:c=>{setRival(c,'HS');return `Today you caddie for <span class="rv">${RIVAL}</span>, a freshman whose dad owns half the club. He shoots 71, tips you five dollars and says, "Rake that bunker better next time."<br><br>Odell sees your face. "Beat him with a scorecard, not your mouth." <b>${RIVAL} plays in your events.</b>`;}},
- {id:'g_hs2',when:c=>c.stage==='HS'&&c.year===2&&c.week===0,speaker:'Doc Whitfield',title:'The Lineup',
-  text:c=>c.role>=1?`Doc posts the varsity lineup on the pro shop window. Your name is on it.<br><br>Odell buys you a hot dog at the turn to celebrate. It's the first time you've ever seen him spend money.`:`Doc posts the varsity lineup. You're not on it yet.<br><br>Odell hands you a bucket of balls. "Every great player I've seen got told no first."`},
- {id:'g_hs2storm',when:c=>c.stage==='HS'&&c.year===2&&c.week===3,speaker:'Mr. Odell',title:'Lightning Delay',
-  text:c=>`The horn blows. Everyone runs to the clubhouse. Odell sits next to you while the rain hammers the windows.<br><br>"When I was young I caddied for a man who won three majors. He had two shots he trusted with his life. Want to learn one?"`,
-  choices:[{label:'The bump and run',res:'A low chip that runs like a putt. It saves you a stroke a round.',fx:c=>{bump(c,'shg',3);return '+3 Short Game';}},
-           {label:'The knockdown',res:'A low iron that cuts through the wind like it isn\'t there.',fx:c=>{bump(c,'acc',2);bump(c,'irn',1);return '+2 Driving Accuracy, +1 Iron Play';}}]},
- {id:'g_hs3',when:c=>c.stage==='HS'&&c.year===3&&c.week===0,speaker:'Mom',title:'The Scout',
-  text:c=>`Mom works the grill at the clubhouse. She waves a napkin at you. A college coach left her his phone number on it.<br><br>"He's coming to watch your <b>4th event</b>," she says. "And he tipped well, so be nice."<br><br><b>Finish top 10 there to impress him.</b>`},
- {id:'g_hs4var',when:c=>c.stage==='HS'&&c.year===4&&c.week===0&&c.seniorBump,speaker:'Doc Whitfield',title:'Senior Year',
-  text:c=>`Doc's one rule: seniors play varsity.<br><br>"You're in the lineup," he says. "Where you play in it is up to you."`},
- {id:'g_hs4',when:c=>c.stage==='HS'&&c.year===4&&c.week===0,speaker:'Mr. Odell',title:'The Caddie Scholarship',
-  text:c=>`Every year Briar Ridge gives one caddie a scholarship. This year the members voted for you. Even ${RIVAL}'s dad.<br><br>Odell straightens your collar before the banquet. "You get to give a speech, or you can skip it and go practice. Your call."`,
-  choices:[{label:'Give the speech',res:'You thank Odell in front of 200 people. He pretends he has something in his eye.',fx:c=>{bump(c,'men',3);return '+3 Mental';}},
-           {label:'Go practice',res:'You hit balls under the barn light until midnight.',fx:c=>{c.sp+=2;return '+2 skill points';}}]},
- {id:'g_el1',when:c=>c.stage==='EL'&&c.year===1&&c.week===0,speaker:'Coach Sato',title:'Qualifying Week',
-  text:c=>`At ${c.team.name}, nobody is guaranteed a spot. Every week, the team plays qualifying rounds. Top five travel. Everyone else stays home.<br><br>Coach Sato hands you a yardage book. "Caddie kid, huh? Good. You already know how to work."`,
+ {id:'hs1',when:c=>c.stage==='HS'&&c.year===1&&c.week===0,speaker:'Coach "Doc" Whitfield',title:'Tryouts',
+  text:c=>`Coach Whitfield watches you hit three drives. He writes something on his clipboard and doesn't look up.<br><br>"${escH(c.name)}. Freshman. You're on JV. Every kid on varsity earned that spot, and you'll have to take one from somebody."<br><br>Your dad is in the parking lot, pretending not to watch.<br><br><b>Make birdies and finish high to earn the coach's trust and move up.</b>`,
+  choices:[{label:'Live on the driving range',res:'You hit balls until the range picker chases you off.',fx:c=>{bumpTop(c,2,1);return '+1 to your top two skills';}},
+           {label:'Live on the putting green',res:'Three-footers, a hundred in a row, every night.',fx:c=>{bump(c,'put',2);return '+2 Putting';}}]},
+ {id:'hs1rival',when:c=>c.stage==='HS'&&c.year===1&&c.week===2,speaker:'Your teammate Benny',title:'The Kid From the Club',
+  text:c=>{setRival(c,'HS');return `Benny shows you a scoreboard on his phone. One name is always at the top.<br><br>"That's <span class="rv">${RIVAL}</span>. His dad owns a country club. He's had a swing coach since he was six. Everyone says you're the second best freshman in the state."<br><br>Second. <b>He plays in every event from now on. Beat him.</b>`;}},
+ {id:'hs2',when:c=>c.stage==='HS'&&c.year===2&&c.week===0,speaker:'Coach "Doc" Whitfield',title:'The Lineup',
+  text:c=>c.role>=1?`The varsity lineup goes up on the clubhouse door. Your name is on it.<br><br>Coach doesn't smile. "Don't make me regret it."`:`The varsity lineup goes up. You're still on JV.<br><br>Coach catches you staring. "Go low. I'm watching every card you turn in."`},
+ {id:'hs4var',when:c=>c.stage==='HS'&&c.year===4&&c.week===0&&c.seniorBump,speaker:'Coach "Doc" Whitfield',title:'Senior Year',
+  text:c=>`Coach has one rule he never breaks: seniors play varsity.<br><br>"You're in the lineup," he says. "Where you play in it is still up to you."`},
+ {id:'hs3',when:c=>c.stage==='HS'&&c.year===3&&c.week===0,speaker:'Dad',title:'The Scout',
+  text:c=>`Dad spreads letters across the kitchen table. Camp invites. A handwritten note from a college coach.<br><br>"A college coach is coming to your <b>4th event</b>," he says. "No pressure."<br><br>There is a lot of pressure. <b>Finish in the top 10 there to impress the scout.</b>`},
+ {id:'hs4',when:c=>c.stage==='HS'&&c.year===4&&c.week===0,speaker:'Coach "Doc" Whitfield',title:'The Keys',
+  text:c=>`On the first day of senior year, Coach hands you a key to the cart barn.<br><br>"Four years ago you couldn't hit a fairway. Now the freshmen copy your pre-shot routine. How are you going to lead them?"`,
+  choices:[{label:'Lead by example',res:'First on the range, last off the green. The team follows.',fx:c=>{c.sp+=2;return '+2 skill points';}},
+           {label:'Play practice rounds with the freshmen',res:'Teaching them makes you think. Your head game gets sharper.',fx:c=>{bump(c,'men',3);return '+3 Mental';}}]},
+ {id:'el1',when:c=>c.stage==='EL'&&c.year===1&&c.week===0,speaker:'Coach Alvarez',title:'Small Fish, Big Pond',
+  text:c=>`${c.team.name} has 12 golfers and every one of them won their state. You're redshirting.<br><br>Coach Alvarez doesn't learn your name for a week. "You've got talent. Everyone here has talent. What will you do that they won't?"`,
   choices:[{label:'Live in the gym',res:'You add 15 yards off the tee by October.',fx:c=>{bump(c,'pow',3);return '+3 Power';}},
-           {label:'Chart every course',res:'Your yardage books are so good teammates ask to borrow them.',fx:c=>{bump(c,'irn',2);bump(c,'men',1);return '+2 Iron Play, +1 Mental';}}]},
- {id:'g_el1rival',when:c=>c.stage==='EL'&&c.year===1&&c.week===2,speaker:'Golf magazine',title:'Two Paths',
-  text:c=>{setRival(c,'EL');return `A golf magazine runs a story: "${RIVAL}: Born to Play." There's a photo of him on his family's private course.<br><br>Odell mails you the article with a sticky note: "Born to play. You were born to work. Work wins." <b>He's in your events again.</b>`;}},
- {id:'g_el2',when:c=>c.stage==='EL'&&c.year===2&&c.week===2,speaker:'Coach Sato',title:'Summer Amateurs',
-  text:c=>`You've been invited to play the summer amateur circuit: six events in six weeks, in six different states.<br><br>Sato says you could also rest. Your back has been tight.`,
-  choices:[{label:'Play the circuit',res:'You learn to win on strange courses in strange weather.',fx:c=>{bumpTop(c,2,1);bump(c,'men',1);return '+1 to your top two skills, +1 Mental';}},
-           {label:'Rest and rebuild',res:'You come back fresh and swing freely.',fx:c=>{c.recovery=true;c.sp+=1;return 'You age slower later, +1 skill point';}}]},
- {id:'g_el3',when:c=>c.stage==='EL'&&c.year===3&&c.week===0,speaker:'Mr. Odell',title:'The Bag',
-  text:c=>`Agents start calling. ${RIVAL} is in the top 5 of the amateur rankings. You're... not. Yet.<br><br>Odell calls too. "I'm retiring from the shack," he says. "If you turn pro, I'd carry your bag. One more run for an old caddie."`},
- {id:'g_pro1',when:c=>c.stage==='PRO'&&c.year===1&&c.week===0,speaker:'Buck Lawson, two-time major winner',title:'Monday Mornings',
-  text:c=>`Monday qualifier, 6am. Odell is on your bag in a borrowed caddie bib. Buck Lawson, a two-time major winner, recognizes him on the range.<br><br>"Odell? You caddied for my father." Buck looks at you. "Rookie, listen to this man. Or listen to me. Pick one."`,
-  choices:[{label:'Listen to Odell',res:'He reads every putt with you. You trust him completely.',fx:c=>{bump(c,'put',2);bump(c,'men',1);return '+2 Putting, +1 Mental';}},
-           {label:'Listen to Buck',res:'Buck shows you how tour players practice: less, but better.',fx:c=>{bump(c,'irn',2);bump(c,'acc',1);return '+2 Iron Play, +1 Driving Accuracy';}}]},
- {id:'g_pro1rival',when:c=>c.stage==='PRO'&&c.year===1&&c.week===2,speaker:'Golf broadcast',title:'Caddie vs. Member',
-  text:c=>{setRival(c,'PRO');return `The broadcast tells your story: the caddie kid and the member's son, now both on tour.<br><br>${RIVAL} already has a win. In the interview he says he "doesn't remember" you. Odell laughs out loud. "He remembers." <b>${RIVAL} is in your events. Beat him.</b>`;}},
- {id:'g_pro2',when:c=>c.stage==='PRO'&&c.year===2&&c.week===0,speaker:'Briar Ridge',title:'Honorary Member',
-  text:c=>`A letter arrives from Briar Ridge Country Club. They've made you an honorary member. Your photo is going up in the caddie shack, next to Odell's.<br><br>Mom still works the grill. Now she tells every customer which booth you used to eat lunch in.`},
- {id:'g_pro30',when:c=>c.stage==='PRO'&&c.age>=32&&c.week===0,speaker:'Tour physio',title:'The Back',
+           {label:'Live at the short game area',res:'Alvarez finds you chipping under the lights at midnight. She finally learns your name.',fx:c=>{bump(c,'shg',2);bump(c,'put',1);return '+2 Short Game, +1 Putting';}}]},
+ {id:'el1rival',when:c=>c.stage==='EL'&&c.year===1&&c.week===2,speaker:'Group chat',title:'Old Rival, New Stage',
+  text:c=>{setRival(c,'EL');return `${RIVAL} went to college too. He's already the #3 amateur in the world.<br><br>Somebody tags you under his post: "remember when people compared these two? lol"<br><br>You screenshot it. For motivation. <b>He's in your events again.</b>`;}},
+ {id:'el2nil',when:c=>c.stage==='EL'&&c.year===2&&c.week===2,speaker:'Golf brand',title:'The Offer',
+  text:c=>`A golf apparel brand wants you in their ad. $15,000 and a closet full of polos.<br><br>Coach Alvarez says it's your call, but the shoot means missing a week of practice.`,
+  choices:[{label:'Take the deal',res:'You pretend to hit a 3 wood for nine hours. Your dad watches the ad 30 times.',fx:c=>{c.money+=0.015;return '+$15,000';}},
+           {label:'Stay at practice',res:'You grind out the week on the range instead.',fx:c=>{c.sp+=2;return '+2 skill points';}}]},
+ {id:'el3',when:c=>c.stage==='EL'&&c.year===3&&c.week===0,speaker:'Dad',title:'Going Pro?',
+  text:c=>`Agents call the house now. Dad writes every name on a notepad by the phone.<br><br>"Whatever happens," he says, "you're finishing your degree." Then he shows you the amateur rankings. ${RIVAL} is in the top 5. You're... not.<br><br>Yet.`},
+ {id:'pro1',when:c=>c.stage==='PRO'&&c.year===1&&c.week===0,speaker:'Buck Lawson, two-time major winner',title:'Rookie',
+  text:c=>`Your practice round partner is Buck Lawson, a 44-year-old two-time major winner. He watches you warm up.<br><br>"Rookie. You want to last out here, or you want to be famous for a year?"`,
+  choices:[{label:'"I want to last."',res:'Buck shows you his whole routine: sleep, stretching, course notes.',fx:c=>{bump(c,'men',2);bump(c,'irn',1);return '+2 Mental, +1 Iron Play';}},
+           {label:'"Why not both?"',res:'He laughs. "We\'ll see, rookie."',fx:c=>{c.sp+=2;return '+2 skill points';}}]},
+ {id:'pro1rival',when:c=>c.stage==='PRO'&&c.year===1&&c.week===2,speaker:'Golf radio',title:'Same Tour',
+  text:c=>{setRival(c,'PRO');return `"...and ${RIVAL} already has a tour win. But you know who's been quietly good? That rookie, ${escH(c.name)}."<br><br>Quietly good. You turn the radio off. <b>${RIVAL} is in your events. Beat him.</b>`;}},
+ {id:'pro30',when:c=>c.stage==='PRO'&&c.age>=32&&c.week===0,speaker:'Tour physio',title:'The Back',
   text:c=>`Your lower back aches every morning now. The physio slides a plan across the table: stretching, cold tubs, fewer range balls.`,
   choices:[{label:'Commit to recovery',res:'You feel younger than you are.',fx:c=>{c.recovery=true;return 'You age slower from now on';}},
-           {label:'Grind like a caddie',res:'You never had it easy. Why start now?',fx:c=>{c.sp+=3;return '+3 skill points';}}]}
+           {label:'Grind like a rookie',res:'Pain is temporary. Trophies are forever.',fx:c=>{c.sp+=3;return '+3 skill points';}}]}
 ];
 function pendingStory(){const c=career;if(!c)return null;c.story=c.story||{};return STORY.find(b=>!c.story[b.id]&&b.when(c))||null;}
 function showStory(b){
@@ -708,8 +704,8 @@ const PROMO={
  'Varsity #5':'Coach: "You\'re on varsity. Don\'t look back."',
  'Varsity #2':'Coach: "Number two. The whole team counts on your card now."',
  '#1 Player':'Coach: "You tee off first. Earned, not given."',
- 'Lineup #5':'Coach Sato: "You made the traveling team. Now stay on it."',
- 'Lineup #2':'Coach Sato: "The others look at you now. Lead them."',
+ 'Lineup #5':'Coach Alvarez: "You made the traveling team. Now stay on it."',
+ 'Lineup #2':'Coach Alvarez: "The others look at you now. Lead them."',
  'Tour Member':'Tour official: "Here\'s your tour card. You\'re exempt all season."',
  'Top 50 in the World':'Agent: "Top 50. Every big event wants you now."',
  'Top 10 in the World':'Agent: "Top 10 in the world. Your face is on the posters."'
@@ -735,9 +731,9 @@ function finishEvent(R){
  let sp=Math.max(1,Math.round((base+(S.bird+S.eag*2)*0.3)*(R.simmed?0.5:1)*(1+(c.role||0)*0.12)));
  let extra='';
  if(R.rivalRes==='beat'){sp+=1;extra+=`<div class="mt" style="margin-top:6px">🔥 Beat ${RIVAL}: +1</div>`;}
- if(c.stage==='HS'&&c.year===3&&!c.inPost&&c.week===3){c.scoutBonus=(c.scoutBonus||0)+(R.place<=10?3:1);extra+=`<div class="mt" style="margin-top:6px">🔎 The college scout ${R.place<=10?'left impressed. Your stock went up!':'took notes, but you needed a top 10.'}</div>`;}
+ if(c.stage==='HS'&&c.year===3&&!c.inPost&&c.week===3){c.scoutBonus=R.place<=10?3:1;extra+=`<div class="mt" style="margin-top:6px">🔎 The college scout ${R.place<=10?'left impressed. Your stock went up!':'took notes, but you needed a top 10.'}</div>`;}
  let money='';
- if(c.stage==='PRO'){const p=purse(R.place,R.ev.major);c.money+=p;money=`<div class="card" style="text-align:center"><div class="mt">Prize money</div><div class="big gold" style="font-size:30px">$${p.toFixed(2)}M</div></div>`;}
+ {const p=c.stage==='PRO'?purse(R.place,R.ev.major):amCash(R.place,c.stage);c.money+=p;money=`<div class="card" style="text-align:center"><div class="mt">${c.stage==='PRO'?'Prize money':'Sponsor bonus'}</div><div class="big gold" style="font-size:30px">${fmtMoney(p)}</div><div class="mt">Bank: ${fmtMoney(c.money)} · spend it in the 🛒 Pro Shop on better clubs</div></div>`;}
  if(R.place===1&&R.ev.major)c.titles.push(`Major · ${R.ev.name} · ${yearLabel()}`);
  else if(R.place===1&&!c.inPost)c.titles.push(`${R.ev.name} · ${yearLabel()}`);
  c.sp+=sp;
@@ -772,17 +768,19 @@ function finishEvent(R){
  ${trustHtml}
  <button class="btn green" onclick="${over?'seasonEnd()':'showHub()'}">Continue</button>`);
 }
+function amCash(place,st){const m=st==='HS'?1:3;return (place===1?0.006:place<=3?0.003:place<=10?0.0012:0.0004)*m;}
+function fmtMoney(m){return m>=1?'$'+m.toFixed(2)+'M':'$'+Math.round(m*1000)+'K';}
 function isFinalName(n){return /State Championship|NCAA Championship|Tour Championship/.test(n);}
 /* field simulation */
 function holePars(n,seed){const r=mulberry(seed+7);const base=[4,3,5,4,4,3,4,5,4];const p=base.slice(0,n);for(let i=p.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[p[i],p[j]]=[p[j],p[i]];}if(p[0]===3&&n>1){const k=p.findIndex(x=>x!==3);[p[0],p[k]]=[p[k],p[0]];}return p;}
-function aiHole(par,rating){const diffAdj=settings.diff==='easy'?0.12:settings.diff==='hard'?-0.07:0;let m=(75-rating)*0.03+diffAdj+(par===5?-0.25:par===3?0.08:0);let x=Math.round(m+randn()*0.78);x=clamp(x,par===3?-1:-2,4);if(par===3&&Math.random()<0.002)x=-2;return par+x;}
+function aiHole(par,rating){const diffAdj=settings.diff==='easy'?0.08:settings.diff==='hard'?-0.1:0;let m=(73-rating)*0.034-0.05+diffAdj+(par===5?-0.32:par===3?0.06:0);let x=Math.round(m+randn()*0.7);x=clamp(x,par===3?-1:-2,4);if(par===3&&Math.random()<0.002)x=-2;return par+x;}
 function buildField(ev,pars){
  const st=career.stage,list=[];const used=new Set();
  const boost=career.inPost?2+career.postRound*2:ev.major?3:0;
  const nAI=29;
  for(let i=0;i<nAI;i++){let nm;do{nm=pick(FIRST)+' '+pick(LAST);}while(used.has(nm));used.add(nm);
-  list.push({name:nm,rating:clamp(oppBase(st)+rand(-7,6)+boost,30,97)});}
- if(career.rival&&career.rival[st]){list[0]={name:RIVAL,rating:clamp(oppBase(st)+5+boost,30,97),rival:true};}
+  list.push({name:nm,rating:clamp(oppBase(st)+rand(-5,8)+boost+2,30,99)});}
+ if(career.rival&&career.rival[st]){list[0]={name:RIVAL,rating:clamp(oppBase(st)+8+boost,30,99),rival:true};}
  list.forEach(p=>{p.holes=pars.map(par=>aiHole(par,p.rating));});
  return list;
 }
@@ -810,7 +808,7 @@ function simGame(){
  const ev=nextOpp();if(ev.bye)return byeWeek();
  const pars=holePars(settings.holes,ev.seed),field=buildField(ev,pars);
  const o=ovr(),S=blankStats();let tp=0;
- pars.forEach(par=>{const sc=aiHole(par,o+2)-par;tp+=sc;S.holes++;S.tp+=sc;if(sc<=-2)S.eag++;else if(sc===-1)S.bird++;else if(sc>0)S.bog++;
+ pars.forEach(par=>{const sc=aiHole(par,effOvr()+2)-par;tp+=sc;S.holes++;S.tp+=sc;if(sc<=-2)S.eag++;else if(sc===-1)S.bird++;else if(sc>0)S.bog++;
   const pt=sc<0?1:Math.random()<0.75?2:3;S.putts+=pt;if(par-2>=sc+par-pt)S.gir++;if(par>3){S.firN++;if(Math.random()<0.4+career.attrs.acc/250)S.fir++;}});
  resolveEvent(field,tp,pars,ev,S,true,0);
 }
@@ -838,7 +836,6 @@ function progress(){
  for(const k of POS_ATTRS[c.pos]){
   let d=st==='HS'?Math.round(rand(2,4)):st==='EL'?Math.round(rand(2,3)):age<30?Math.round(rand(0,2)):age<36?Math.round(rand(-1,1)):Math.round(rand(-3,-1));
   if(age>=34&&k==='pow')d-=1;
-  const lvl=st==='EL'?78:st==='PRO'&&age<32?84:0;if(lvl&&c.attrs[k]<lvl-10)d+=Math.round(rand(1,3));
   if(c.recovery&&d<0)d=Math.ceil(d/2);
   const nv=clamp(c.attrs[k]+d,5,99);ch[k]=nv-c.attrs[k];c.attrs[k]=nv;
  }
@@ -857,16 +854,16 @@ function afterSeason(){
 function recruitScore(){const hs=career.careerStats.HS;return ovr()+clamp((perf(hs)-3)*0.8,-4,6)+career.awards.filter(a=>a.includes('All-')).length*1.5+(career.scoutBonus||0)+career.titles.filter(t=>t.startsWith('State')).length*2;}
 function showRecruiting(){
  const sc=recruitScore(),th={5:70,4:63,3:56,2:0};
- const tiers=[5,4,3,2].filter(t=>sc>=th[t]).slice(0,3);
- let offers=[];tiers.forEach((t,i)=>offers.push(...shuffle(PROGRAMS.filter(c=>c.tier===t)).slice(0,i<2?2:1)));
- offers=offers.slice(0,5);save();
+ const tiers=[5,4,3,2].filter(t=>sc>=th[t]).slice(0,2);
+ let offers=[];tiers.forEach(t=>offers.push(...shuffle(PROGRAMS.filter(c=>c.tier===t)).slice(0,2)));
+ offers=offers.slice(0,4);save();
  showInfo(`<h2>📬 SCHOLARSHIP OFFERS</h2><div class="card" style="text-align:center"><div class="mt">You're a ${sc>=70?'⭐⭐⭐⭐⭐':sc>=63?'⭐⭐⭐⭐':sc>=56?'⭐⭐⭐':'⭐⭐'} recruit. Pick your college!</div></div>
- ${offers.map(o=>`<div class="card"><div class="pl"><div class="jn" style="background:${o.color};color:${o.alt};font-size:15px">${o.abbr}</div><div><div class="nm" style="font-size:18px">${o.name}</div><div class="stars">${stars(o.tier)}</div>${o.vibe?`<div class="mt" style="font-style:italic;opacity:.9">${o.vibe}</div>`:''}<div class="mt">${o.tier>=5?'National title contender, huge pro exposure':o.tier===4?'Strong program':o.tier===3?'Solid program':'Small program, chance to play right away'}</div></div></div><button class="btn green small" style="width:100%;margin:10px 0 0" onclick="commitCollege('${o.name.replace(/'/g,"\\'")}')">Commit</button></div>`).join('')}`);
+ ${offers.map(o=>`<div class="card"><div class="pl"><div class="jn" style="background:${o.color};color:${o.alt};font-size:15px">${o.abbr}</div><div><div class="nm" style="font-size:18px">${o.name}</div><div class="stars">${stars(o.tier)}</div><div class="mt">${o.tier>=5?'National title contender, huge pro exposure':o.tier===4?'Strong program':o.tier===3?'Solid program':'Small program, chance to play right away'}</div></div></div><button class="btn green small" style="width:100%;margin:10px 0 0" onclick="commitCollege('${o.name.replace(/'/g,"\\'")}')">Commit</button></div>`).join('')}`);
 }
 function commitCollege(name){
  const o=PROGRAMS.find(c=>c.name===name),c=career;
- const hsOvr=ovr(c),newOvr=Math.max(10,hsOvr-15);c.stage='EL';c.year=1;c.team=Object.assign({},o);setOvrTo(c,newOvr);newSeason();save();
- showInfo(`<h2>YOU'RE COMMITTED!</h2><div class="card" style="text-align:center"><div class="big" style="font-size:30px;color:${o.alt}">${o.name}</div><div class="stars" style="margin-top:6px">${stars(o.tier)}</div><div class="mt" style="margin-top:8px">Play well enough and you can turn pro after your 3rd college season.</div></div><div class="card" style="text-align:center"><div class="mt">New level, new reality. Everyone here won their state. Courses are longer and the fields are deeper.</div><div class="big" style="font-size:30px;margin:6px 0"><span style="opacity:.5">${hsOvr}</span> → <span class="loss">${newOvr} OVR</span> <span class="mt">(−15)</span></div><div class="mt">You'll climb back fast. Earn your spot in the lineup.</div></div><button class="btn green" onclick="showHub()">Continue</button>`);
+ c.stage='EL';c.year=1;c.team=Object.assign({},o);newSeason();save();
+ showInfo(`<h2>YOU'RE COMMITTED!</h2><div class="card" style="text-align:center"><div class="big" style="font-size:30px;color:${o.alt}">${o.name}</div><div class="stars" style="margin-top:6px">${stars(o.tier)}</div><div class="mt" style="margin-top:8px">Play well enough and you can turn pro after your 3rd college season.</div></div><div class="card" style="text-align:center"><div class="mt">New level, new reality. Everyone here won their state. Courses are longer and the fields are deeper. Earn your spot in the lineup.</div></div><button class="btn green" onclick="showHub()">Continue</button>`);
 }
 function draftScore(){const el=career.careerStats.EL;return ovr()+(TIER_BONUS[career.team.tier]||0)+clamp((perf(el)-3)*0.8,-3,5)+career.awards.filter(a=>a.includes('American')).length*1.5+career.titles.filter(t=>t.startsWith('NCAA')).length*3-10;}
 function draftRound(ds){return ds>=64?1:ds>=59?2:ds>=55?3:ds>=51?4:ds>=47?5:0;}
@@ -882,10 +879,10 @@ function showDraft(){
  const sal=r===1?+(rand(3,6)).toFixed(1):r===2?1.8:r===3?1.2:r?0.8:0.4;
  showInfo(`<h2>✍️ SIGNING DAY</h2><div class="card" style="text-align:center" id="draftBox"><div class="mt">The sponsor offers are in...</div></div><div id="draftBtn"></div>`);
  const lines=r?[`${r<=2?'A bidding war breaks out...':'A few offers come in...'}`,`${team.name} signs...`,`${c.name}, ${DTIER[r]}!`]:['Most sponsors pass on you.','Nobody wants to take the risk...',`But ${team.name} gives you a shot!`];
- let i=0;const step=()=>{const b=$('draftBox');if(!b)return;b.innerHTML+=`<div style="font-size:${i===2?24:17}px;font-weight:900;margin-top:10px;${i===2?'color:#ffd166':''}">${escH(lines[i])}</div>`;i++;if(i<lines.length)setTimeout(step,1300);else{sfx.cheer();$('draftBtn').innerHTML=`<div class="card" style="text-align:center"><div class="mt">Sponsor deal</div><div class="big gold" style="font-size:30px">$${sal.toFixed(1)}M / yr</div></div><div class="card" style="text-align:center"><div class="mt">Welcome to the tour. Longer courses. Faster greens. Grown adults who do this for a living.</div><div class="mt" style="margin-top:6px">You start as a Monday qualifier. Play well to earn your tour card.</div></div><div class="card" style="text-align:center"><div class="mt">Tour-level reality check.</div><div class="big" style="font-size:30px;margin:6px 0"><span style="opacity:.5">${c._colOvr}</span> → <span class="loss">${c._proOvr} OVR</span> <span class="mt">(−15)</span></div><div class="mt">Climb back up, one round at a time.</div></div><button class="btn green" onclick="showHub()">Start Pro Career</button>`;}};
+ let i=0;const step=()=>{const b=$('draftBox');if(!b)return;b.innerHTML+=`<div style="font-size:${i===2?24:17}px;font-weight:900;margin-top:10px;${i===2?'color:#ffd166':''}">${escH(lines[i])}</div>`;i++;if(i<lines.length)setTimeout(step,1300);else{sfx.cheer();$('draftBtn').innerHTML=`<div class="card" style="text-align:center"><div class="mt">Sponsor deal</div><div class="big gold" style="font-size:30px">$${sal.toFixed(1)}M / yr</div></div><div class="card" style="text-align:center"><div class="mt">Welcome to the tour. Longer courses. Faster greens. Grown adults who do this for a living.</div><div class="mt" style="margin-top:6px">You start as a Monday qualifier. Play well to earn your tour card.</div></div><button class="btn green" onclick="showHub()">Start Pro Career</button>`;}};
  setTimeout(step,900);
  c.draft=r?`Signed with ${team.name} as a ${DTIER[r].toLowerCase()}`:`Q-School walk-on, given a shot by ${team.name}`;
- c._colOvr=ovr(c);c._proOvr=Math.max(10,c._colOvr-15);c.stage='PRO';c.year=1;c.team=Object.assign({},team);c.salary=sal;c.contractYears=4;setOvrTo(c,c._proOvr);newSeason();save();
+ c.stage='PRO';c.year=1;c.team=Object.assign({},team);c.salary=sal;c.contractYears=4;newSeason();save();
 }
 function confirmRetire(){askConfirm('Retire from golf? This ends your career.','Retire',retire);}
 function legacyHtml(c){
@@ -905,7 +902,7 @@ function retire(){
 function showLegacy(k){const c=slots[k];if(!c)return;showInfo(legacyHtml(c)+`<button class="btn" onclick="showTitle()">Back</button><button class="btn red small" onclick="delSlot('${k}')">Delete Career</button>`);}
 
 /* ================= THREE SETUP ================= */
-let renderer,scene,camera,holeGroup=null,ballMesh,aimRing,aimDots,trail,golfer=null,flagCloth=null;
+let sunLight,skyDome,grassTex,sandTex,renderer,scene,camera,holeGroup=null,ballMesh,aimRing,aimDots,trail,golfer=null,flagCloth=null;
 const canvas=$('c');
 const matCache={};
 function mat(c){return matCache[c]||(matCache[c]=new THREE.MeshLambertMaterial({color:c}));}
@@ -916,11 +913,23 @@ function initThree(){
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
  scene=new THREE.Scene();
  scene.background=new THREE.Color(0x9fd3ff);
- scene.fog=new THREE.Fog(0xb9e0f5,180,560);
- camera=new THREE.PerspectiveCamera(55,1,0.05,2000);
- scene.add(new THREE.HemisphereLight(0xf4fbff,0x3d6b2a,0.78));
- const dl=new THREE.DirectionalLight(0xfff4dc,0.62);dl.position.set(-80,160,60);scene.add(dl);
- const sun=new THREE.Mesh(new THREE.SphereGeometry(30,16,12),new THREE.MeshBasicMaterial({color:0xfff6c8,fog:false}));sun.position.set(-500,420,-900);scene.add(sun);
+ scene.fog=new THREE.Fog(0xc9e3f2,260,1050);
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ camera=new THREE.PerspectiveCamera(55,1,0.05,4000);
+ scene.add(new THREE.HemisphereLight(0xdcefff,0x4a6a32,0.62));
+ const dl=new THREE.DirectionalLight(0xfff0d6,0.95);dl.position.set(-80,160,60);dl.castShadow=true;const sm=('ontouchstart' in window)?1024:2048;dl.shadow.mapSize.set(sm,sm);
+ const sc=dl.shadow.camera;sc.left=-70;sc.right=70;sc.top=70;sc.bottom=-70;sc.near=10;sc.far=500;dl.shadow.bias=-0.0006;dl.shadow.normalBias=0.03;
+ scene.add(dl);scene.add(dl.target);sunLight=dl;
+ // sky dome with a soft gradient
+ {const g=new THREE.SphereGeometry(2600,32,16),p=g.attributes.position,col=new Float32Array(p.count*3);const top=new THREE.Color(0x3d7fd1),hor=new THREE.Color(0xd7ecf8),c=new THREE.Color();
+  for(let i=0;i<p.count;i++){const t=clamp(p.getY(i)/2600,0,1);c.copy(hor).lerp(top,Math.pow(t,0.55));col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;}
+  g.setAttribute('color',new THREE.BufferAttribute(col,3));skyDome=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide,fog:false,depthWrite:false,toneMapped:false}));skyDome.renderOrder=-1;scene.add(skyDome);}
+ // clouds
+ {const cm=new THREE.MeshLambertMaterial({color:0xffffff,emissive:0xb8c8d8,fog:false,transparent:true,opacity:0.92}),sg=new THREE.IcosahedronGeometry(1,1);
+  for(let i=0;i<16;i++){const grp=new THREE.Group(),a=Math.random()*Math.PI*2,R0=rand(1200,2000);for(let k=0;k<5;k++){const m=new THREE.Mesh(sg,cm);m.position.set(rand(-90,90),rand(-10,15),rand(-40,40));m.scale.set(rand(45,85),rand(22,35),rand(35,60));grp.add(m);}grp.position.set(Math.cos(a)*R0,rand(380,650),Math.sin(a)*R0);skyDome.add(grp);}}
+ grassTex=makeNoiseTex([92,140,72],[150,205,120],true);sandTex=makeNoiseTex([200,182,138],[250,238,205],false);
+ const sun=new THREE.Mesh(new THREE.SphereGeometry(30,16,12),new THREE.MeshBasicMaterial({color:0xfffbe6,fog:false,toneMapped:false}));sun.position.set(-500,420,-900);scene.add(sun);
  ballMesh=new THREE.Mesh(new THREE.SphereGeometry(0.09,14,10),new THREE.MeshBasicMaterial({color:0xffffff}));scene.add(ballMesh);
  const bs=new THREE.Mesh(new THREE.CircleGeometry(0.11,12),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.35}));bs.rotation.x=-Math.PI/2;ballMesh.userData.shadow=bs;scene.add(bs);
  aimRing=new THREE.Mesh(new THREE.RingGeometry(2.2,3,32),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.8,side:THREE.DoubleSide,depthWrite:false}));aimRing.rotation.x=-Math.PI/2;scene.add(aimRing);
@@ -931,6 +940,14 @@ function initThree(){
  resize();addEventListener('resize',resize);
  for(const c of CLUBS)if(!c.putt)c.ang=c.a*Math.PI/180;
 }
+function makeNoiseTex(lo,hi,blades){const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');const img=g.createImageData(256,256);
+ for(let i=0;i<256*256;i++){const t=Math.random()*0.5+0.5*(Math.sin(i*0.37)*0.5+0.5)*0.3;const k=i*4;for(let c=0;c<3;c++)img.data[k+c]=255*((lo[c]+(hi[c]-lo[c])*t)/255);img.data[k+3]=255;}
+ g.putImageData(img,0,0);
+ if(blades){for(let i=0;i<2600;i++){const x=Math.random()*256,y=Math.random()*256,l=rand(2,5),sh=Math.random()<0.5;g.strokeStyle=sh?'rgba(255,255,255,.18)':'rgba(0,30,0,.22)';g.lineWidth=1;g.beginPath();g.moveTo(x,y);g.lineTo(x+rand(-1,1),y-l);g.stroke();}}
+ const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t;
+}
+function followSun(x,z){if(!sunLight)return;sunLight.position.set(x-60,y0Sun(x,z)+140,z+50);sunLight.target.position.set(x,y0Sun(x,z),z);sunLight.target.updateMatrixWorld();if(skyDome)skyDome.position.copy(camera.position);}
+function y0Sun(x,z){try{return (G&&G.H)?hAt(G.H,x,z):(menuH?hAt(menuH,x,z):0);}catch(e){return 0;}}
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?70:55;camera.updateProjectionMatrix();}
 
 /* ================= GOLFER MESH ================= */
@@ -964,6 +981,7 @@ function makeGolferMesh(teamCol,look){
  const shaft=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.96,6),mat('#9ca3af'));shaft.position.y=-1.1;A.add(shaft);
  const ch=bx(0.13,0.06,0.06,'#374151');ch.position.set(0.04,-1.58,0);A.add(ch);
  g.scale.setScalar(hs);
+ g.traverse(o=>{if(o.isMesh)o.castShadow=true;});
  g.userData={P,A,T,club:ch,shaft};
  return g;
 }
@@ -972,12 +990,12 @@ function makeGolferMesh(teamCol,look){
 function genHole(seed,par,stage){
  const r=mulberry(seed),R=(a,b)=>a+r()*(b-a),sgn=()=>r()<0.5?-1:1;
  const sc=stage==='HS'?0.86:stage==='EL'?0.93:1;
- const len=(par===3?R(135,195):par===4?R(330,420):R(470,540))*sc;
+ const len=(par===3?R(150,215):par===4?R(370,465):R(510,600))*sc;
  const tee={x:0,z:0},gx=par===3?R(-12,12):R(-35,35),G={x:gx,z:-len};
- const M={x:par===3?gx*0.5:R(-48,48),z:-len*R(0.45,0.6)};
+ const M={x:par===3?gx*0.5:R(-60,60),z:-len*R(0.45,0.6)};
  const path=[];for(let i=0;i<=50;i++){const t=i/50,a=(1-t)*(1-t),b=2*(1-t)*t,c=t*t;path.push({x:a*tee.x+b*M.x+c*G.x,z:a*tee.z+b*M.z+c*G.z,t});}
  const H={par,len,tee,G,path,stage,seed};
- H.fw=(stage==='PRO'?29:33)+R(-3,4);H.fwT0=par===3?0.83:par===4?0.22:0.17;H.obD=72;
+ H.fw=(stage==='PRO'?32:37)+R(-3,5);H.fwT0=par===3?0.83:par===4?0.22:0.17;H.obD=100;
  H.gr=R(13,17);const pa=R(0,6.283),pr=R(0,H.gr-4);H.pin={x:G.x+Math.cos(pa)*pr,z:G.z+Math.sin(pa)*pr};
  const sa=R(0,6.283),sm=R(0.008,0.024)*(stage==='PRO'?1.2:stage==='HS'?0.85:1);H.slope={x:Math.cos(sa)*sm,z:Math.sin(sa)*sm};
  H.ph=[R(0,6.28),R(0,6.28),R(0,6.28),R(0,6.28)];
@@ -995,16 +1013,16 @@ function genHole(seed,par,stage){
  H.teeH=baseH(H,tee.x,tee.z)+0.35;H.gH=baseH(H,G.x,G.z)+0.2;
  H.water.forEach(w=>w.h=baseH(H,w.x,w.z)-1.1);
  // trees along both sides
- for(let t=0.04;t<1.06;t+=0.025){const p=ptAt(Math.min(t,0.99));for(const s of[-1,1]){if(r()<0.25)continue;const o=s*R(40,64),x=p.x+p.nx*o,z=p.z+p.nz*o-(t>1?(t-1)*400:0);
+ for(let t=0.03;t<1.06;t+=0.016){const p=ptAt(Math.min(t,0.99));for(const s of[-1,1]){if(r()<0.25)continue;const o=s*R(46,92),x=p.x+p.nx*o,z=p.z+p.nz*o-(t>1?(t-1)*400:0);
   if(Math.hypot(x-G.x,z-G.z)<H.gr+10||H.water.some(w=>Math.hypot(w.x-x,w.z-z)<w.r+3)||Math.hypot(x,z)<14)continue;
   const h=R(7,13);H.trees.push({x,z,h,cr:h*R(0.26,0.34),pine:r()<0.5});}}
- for(let i=0;i<14;i++){const p=ptAt(R(0.25,0.9)),o=sgn()*R(H.fw/2+9,38),x=p.x+p.nx*o,z=p.z+p.nz*o;if(Math.hypot(x-G.x,z-G.z)<H.gr+8||H.water.some(w=>Math.hypot(w.x-x,w.z-z)<w.r+3)||H.bunkers.some(b=>Math.hypot(b.x-x,b.z-z)<b.r+2))continue;if(r()<0.6)continue;const h=R(6,11);H.trees.push({x,z,h,cr:h*0.3,pine:r()<0.4});}
+ for(let i=0;i<14;i++){const p=ptAt(R(0.25,0.9)),o=sgn()*R(H.fw/2+10,44),x=p.x+p.nx*o,z=p.z+p.nz*o;if(Math.hypot(x-G.x,z-G.z)<H.gr+8||H.water.some(w=>Math.hypot(w.x-x,w.z-z)<w.r+3)||H.bunkers.some(b=>Math.hypot(b.x-x,b.z-z)<b.r+2))continue;if(r()<0.6)continue;const h=R(6,11);H.trees.push({x,z,h,cr:h*0.3,pine:r()<0.4});}
  for(const t of H.trees)t.y=0;
  H.wind=null;
  let L=0;for(let i=1;i<path.length;i++)L+=Math.hypot(path[i].x-path[i-1].x,path[i].z-path[i-1].z);H.pathLen=L;
  return H;
 }
-function baseH(H,x,z){const p=H.ph;return 1.3*Math.sin(x*0.033+p[0])*Math.sin(z*0.027+p[1])+0.6*Math.sin(z*0.051+p[2])+0.45*Math.sin(x*0.061+p[3]);}
+function baseH(H,x,z){const p=H.ph;return 2.4*Math.sin(x*0.021+p[0])*Math.sin(z*0.017+p[1])+0.9*Math.sin(z*0.043+p[2])+0.55*Math.sin(x*0.057+p[3])+0.25*Math.sin((x+z)*0.11+p[1]);}
 function hAt(H,x,z){
  let h=baseH(H,x,z);
  const dt=Math.hypot(x-H.tee.x,z-H.tee.z);if(dt<10)h=lerp(h,H.teeH,dt<5?1:sstep(1-(dt-5)/5));
@@ -1030,30 +1048,31 @@ function surfAt(H,x,z){
  return 'rough';
 }
 const SURF_COL={green:[0.36,0.75,0.33],fringe:[0.33,0.70,0.30],fair:[0.37,0.72,0.29],tee:[0.42,0.78,0.34],rough:[0.24,0.53,0.2],sand:[0.9,0.84,0.63],water:[0.18,0.45,0.7],ob:[0.18,0.4,0.17]};
+const TEX_SCALE={green:1.25,fringe:1.25,fair:1.3,tee:1.3,rough:1.35,sand:1.0,water:1,ob:1.3};
 const SURF_NAME={green:'Green',fringe:'Fringe',fair:'Fairway',tee:'Tee',rough:'Rough',sand:'Bunker',water:'Water',ob:'Out of Bounds'};
 function disposeGroup(g){g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&!Object.values(matCache).includes(o.material)){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose());}});}
 function buildHoleScene(H){
  if(holeGroup){scene.remove(holeGroup);disposeGroup(holeGroup);}
  holeGroup=new THREE.Group();scene.add(holeGroup);
  let minX=1e9,maxX=-1e9;for(const p of H.path){minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);}
- minX-=95;maxX+=95;const minZ=H.G.z-80,maxZ=40;H.bounds={minX,maxX,minZ,maxZ};
- const W=maxX-minX,Lz=maxZ-minZ,sx=Math.ceil(W/2.5),sz=Math.ceil(Lz/2.5);
+ minX-=125;maxX+=125;const minZ=H.G.z-90,maxZ=45;H.bounds={minX,maxX,minZ,maxZ};
+ const W=maxX-minX,Lz=maxZ-minZ,sx=Math.ceil(W/3),sz=Math.ceil(Lz/3);
  const geo=new THREE.PlaneGeometry(W,Lz,sx,sz);geo.rotateX(-Math.PI/2);geo.translate(minX+W/2,0,minZ+Lz/2);
  const pos=geo.attributes.position,cols=new Float32Array(pos.count*3);
  for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i);pos.setY(i,hAt(H,x,z));let s=surfAt(H,x,z);let c=SURF_COL[s];
-  let k=1+(Math.sin(x*0.7+z*1.3)*0.5+Math.sin(x*2.1-z*0.9)*0.5)*0.03;
+  let k=1+(Math.sin(x*0.7+z*1.3)*0.5+Math.sin(x*2.1-z*0.9)*0.5)*0.03;if(TEX_SCALE[s])k*=TEX_SCALE[s];
   if(s==='fair'){const pi=pathInfo(H,x,z);k*=(Math.floor(pi.t*H.pathLen/9)%2)?1.06:0.95;}
   if(s==='rough'){const pi=pathInfo(H,x,z);k*=pi.d>H.fw/2+30?0.9:1;}
   cols[i*3]=c[0]*k;cols[i*3+1]=c[1]*k;cols[i*3+2]=c[2]*k;}
  geo.setAttribute('color',new THREE.BufferAttribute(cols,3));geo.computeVertexNormals();
- holeGroup.add(new THREE.Mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true})));
- const outer=new THREE.Mesh(new THREE.PlaneGeometry(4000,4000),mat('#2e5f2b'));outer.rotation.x=-Math.PI/2;outer.position.set(0,-2.2,-300);holeGroup.add(outer);
+ {const gt=grassTex.clone();gt.needsUpdate=true;gt.repeat.set(W/7,Lz/7);const tm=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true,map:gt}));tm.receiveShadow=true;holeGroup.add(tm);}
+ const outer=new THREE.Mesh(new THREE.PlaneGeometry(6000,6000),mat('#3b6a33'));outer.rotation.x=-Math.PI/2;outer.position.set(0,-2.2,-300);holeGroup.add(outer);
  // green, bunkers, water overlays that follow the ground
  const disc=(cx,cz,rad,color,lift,seg)=>{const g=new THREE.CircleGeometry(rad,seg||40,0,Math.PI*2);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)+cx,z=p.getZ(i)+cz;p.setX(i,x);p.setZ(i,z);p.setY(i,hAt(H,x,z)+lift);}g.computeVertexNormals();const m=new THREE.Mesh(g,mat(color));holeGroup.add(m);return m;};
  // denser green
- {const g=new THREE.CircleGeometry(H.gr,56,0,Math.PI*2);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)+H.G.x,z=p.getZ(i)+H.G.z;p.setX(i,x);p.setZ(i,z);p.setY(i,hAt(H,x,z)+0.05);}g.computeVertexNormals();holeGroup.add(new THREE.Mesh(g,mat('#62c45a')));}
- for(const b of H.bunkers){const g=new THREE.CircleGeometry(b.r,24,0,Math.PI*2);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)+b.x,z=p.getZ(i)+b.z;p.setX(i,x);p.setZ(i,z);p.setY(i,hAt(H,x,z)+0.06);}g.computeVertexNormals();holeGroup.add(new THREE.Mesh(g,mat('#ead9a2')));}
- for(const w of H.water){const m=new THREE.Mesh(new THREE.CircleGeometry(w.r+0.6,40),new THREE.MeshLambertMaterial({color:0x2f7fc4,transparent:true,opacity:0.88}));m.rotation.x=-Math.PI/2;m.position.set(w.x,w.h+0.6,w.z);holeGroup.add(m);w.surfY=w.h+0.6;}
+ {const g=new THREE.CircleGeometry(H.gr,56,0,Math.PI*2);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)+H.G.x,z=p.getZ(i)+H.G.z;p.setX(i,x);p.setZ(i,z);p.setY(i,hAt(H,x,z)+0.05);}g.computeVertexNormals();const gt=grassTex.clone();gt.needsUpdate=true;gt.repeat.set(H.gr/1.2,H.gr/1.2);const gm=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0x8ee07a,map:gt}));gm.receiveShadow=true;holeGroup.add(gm);}
+ for(const b of H.bunkers){const g=new THREE.CircleGeometry(b.r,24,0,Math.PI*2);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)+b.x,z=p.getZ(i)+b.z;p.setX(i,x);p.setZ(i,z);p.setY(i,hAt(H,x,z)+0.06);}g.computeVertexNormals();const st=sandTex.clone();st.needsUpdate=true;st.repeat.set(b.r/2,b.r/2);const bm=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xffffff,map:st}));bm.receiveShadow=true;holeGroup.add(bm);}
+ for(const w of H.water){const m=new THREE.Mesh(new THREE.CircleGeometry(w.r+0.6,40),new THREE.MeshPhongMaterial({color:0x2d6fa8,specular:0xddeeff,shininess:90,transparent:true,opacity:0.9}));m.rotation.x=-Math.PI/2;m.position.set(w.x,w.h+0.6,w.z);holeGroup.add(m);w.surfY=w.h+0.6;}
  // tee markers
  for(const s of[-1,1]){const m=new THREE.Mesh(new THREE.SphereGeometry(0.16,10,8),mat('#ef4444'));m.position.set(H.tee.x+s*2.5,H.teeH+0.15,H.tee.z-1);holeGroup.add(m);}
  // pin + cup
@@ -1067,16 +1086,17 @@ function buildHoleScene(H){
   const trunkG=new THREE.CylinderGeometry(0.25,0.35,1,6);trunkG.translate(0,0.5,0);
   const coneG=new THREE.ConeGeometry(1,1,7);coneG.translate(0,0.5,0);
   const ballG=new THREE.IcosahedronGeometry(1,0);
-  const trunks=new THREE.InstancedMesh(trunkG,mat('#6b4423'),n);
-  const pines=new THREE.InstancedMesh(coneG,mat('#1f5f2e'),n),oaks=new THREE.InstancedMesh(ballG,mat('#2f7a32'),n);
+  const trunks=new THREE.InstancedMesh(trunkG,mat('#5a3a20'),n);
+  const pines=new THREE.InstancedMesh(coneG,new THREE.MeshLambertMaterial({color:0xffffff}),n),oaks=new THREE.InstancedMesh(ballG,new THREE.MeshLambertMaterial({color:0xffffff}),n);
+  const tc=new THREE.Color();trunks.castShadow=pines.castShadow=oaks.castShadow=true;
   const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),v=new THREE.Vector3(),s=new THREE.Vector3();let np=0,no=0;
   H.trees.forEach((t,i)=>{t.y=hAt(H,t.x,t.z);m4.compose(v.set(t.x,t.y,t.z),q,s.set(1,t.pine?t.h*0.35:t.h*0.5,1));trunks.setMatrixAt(i,m4);
-   if(t.pine){m4.compose(v.set(t.x,t.y+t.h*0.25,t.z),q,s.set(t.cr,t.h*0.8,t.cr));pines.setMatrixAt(np++,m4);}
-   else{m4.compose(v.set(t.x,t.y+t.h*0.62,t.z),q,s.set(t.cr,t.h*0.32,t.cr));oaks.setMatrixAt(no++,m4);}});
+   if(t.pine){m4.compose(v.set(t.x,t.y+t.h*0.25,t.z),q,s.set(t.cr,t.h*0.8,t.cr));tc.setHSL(0.33+rand(-0.03,0.03),0.45+rand(-0.08,0.08),0.2+rand(-0.04,0.05));pines.setColorAt(np,tc);pines.setMatrixAt(np++,m4);}
+   else{m4.compose(v.set(t.x,t.y+t.h*0.62,t.z),q,s.set(t.cr,t.h*0.32,t.cr));tc.setHSL(0.27+rand(-0.04,0.04),0.42+rand(-0.08,0.08),0.27+rand(-0.05,0.05));oaks.setColorAt(no,tc);oaks.setMatrixAt(no++,m4);}});
   pines.count=np;oaks.count=no;holeGroup.add(trunks,pines,oaks);
  }
  // distant hills
- for(let i=0;i<16;i++){const a=i/16*Math.PI*2,R0=520;const m=new THREE.Mesh(new THREE.ConeGeometry(rand(60,120),rand(40,90),6),mat(i%2?'#3f7a44':'#4b8a4f'));m.position.set(Math.cos(a)*R0+H.G.x*0.5,-5,Math.sin(a)*R0+H.G.z*0.5);holeGroup.add(m);}
+ for(let i=0;i<22;i++){const a=i/22*Math.PI*2+rand(-0.1,0.1),R0=rand(850,1000);const m=new THREE.Mesh(new THREE.SphereGeometry(1,14,8),mat(i%2?'#4a7c4a':'#55895a'));m.scale.set(rand(140,260),rand(50,120),rand(140,240));m.position.set(Math.cos(a)*R0+H.G.x*0.5,-30,Math.sin(a)*R0+H.G.z*0.5);holeGroup.add(m);}
  buildMinimap(H);
 }
 
@@ -1111,9 +1131,9 @@ const REST={green:0.22,fringe:0.25,fair:0.3,tee:0.3,rough:0.14,sand:0,water:0,ob
 const KEEP={green:0.62,fringe:0.6,fair:0.7,tee:0.7,rough:0.42,sand:0,water:0,ob:0.5};
 const PUTT_MAX=[5,10,18,28,40,60];
 const keys={};
-function attrFor(ci,lie,carry){const a=career.attrs;if(CLUBS[ci].putt)return a.put;if(lie==='sand'||ci>=9||carry<60)return a.shg;if(ci<=1)return a.acc;return a.irn;}
-function powMul(){return 0.82+career.attrs.pow*0.0028;}
-function lieMul(ci,lie){if(lie==='rough')return 0.86;if(lie==='sand')return ci>=9?0.86+career.attrs.shg*0.001:0.6;if(ci===0&&lie!=='tee')return 0.88;return 1;}
+function attrFor(ci,lie,carry){const a=effAttrs();if(CLUBS[ci].putt)return a.put;if(lie==='sand'||ci>=9||carry<60)return a.shg;if(ci<=1)return a.acc;return a.irn;}
+function powMul(){return 0.82+A('pow')*0.0028;}
+function lieMul(ci,lie){if(lie==='rough')return 0.86;if(lie==='sand')return ci>=9?0.86+A('shg')*0.001:0.6;if(ci===0&&lie!=='tee')return 0.88;return 1;}
 function carryOf(ci,lie){return CLUBS[ci].c*powMul()*lieMul(ci,lie||G.lie);}
 function aimDir(a){return {x:Math.sin(a),z:-Math.cos(a)};}
 function angTo(fx,fz,tx,tz){return Math.atan2(tx-fx,-(tz-fz));}
@@ -1183,7 +1203,7 @@ function shotAccAttr(){return attrFor(G.ci,G.lie,carryOf(G.ci,G.lie));}
 function puttStop(v0,a){const b=G.ball.p,d=aimDir(a);let x=b.x,z=b.z,vx=d.x*v0,vz=d.z*v0;for(let i=0;i<900;i++){const r=rollStep(x,z,vx,vz,1/30,'green');x=r.x;z=r.z;vx=r.vx;vz=r.vz;if(r.stop||Math.hypot(vx,vz)<0.05)break;}return (x-b.x)*d.x+(z-b.z)*d.z;}
 function computeAuto(){
  const b=G.ball.p,H=G.H;
- if(G.ci===PUTTER){const d=aimDir(G.aim),P=Math.max(0.3,(H.pin.x-b.x)*d.x+(H.pin.z-b.z)*d.z)+0.3;let lo=0.2,hi=16;for(let i=0;i<18;i++){const m=(lo+hi)/2;if(puttStop(m,G.aim)<P)lo=m;else hi=m;}G.autoV=(lo+hi)/2;G.autoPow=clamp(P/15*100,10,100);G.pmax=Math.round(P*10)/10;return;}
+ if(G.ci===PUTTER){const d=aimDir(G.aim),P=Math.max(0.3,(H.pin.x-b.x)*d.x+(H.pin.z-b.z)*d.z)+0.3;let lo=0.2,hi=16;for(let i=0;i<18;i++){const m=(lo+hi)/2;if(puttStop(m,G.aim)<P)lo=m;else hi=m;}G.autoV=(lo+hi)/2;G.pmax=[4,8,12,18,25,35,50,70].find(v=>v>=P*1.35)||70;G.autoPow=clamp(100*P/G.pmax,4,100);G.puttDist=Math.round(P*10)/10;return;}
  const c=carryOf(G.ci,G.lie);let want=G.tgtPin?G.tgtDist*(G.ci>=8?0.95:G.ci>=5?0.92:0.88):c;
  G.autoPow=clamp(want/c*100,8,100);
 }
@@ -1192,7 +1212,7 @@ function updateAim(){
  const pos=aimDots.geometry.attributes.position;let n=0;
  if(G.ci===PUTTER){
   // simulate the read: show the break for part of the roll
-  const v0=G.autoV;let x=b.x,z=b.z,vx=d.x*v0,vz=d.z*v0;const show=0.3+career.attrs.put/100*0.7;const steps=Math.floor(220*show);
+  const v0=G.autoV;let x=b.x,z=b.z,vx=d.x*v0,vz=d.z*v0;const show=0.3+Math.min(A('put'),100)/100*0.7;const steps=Math.floor(220*show);
   for(let i=0;i<steps&&n<160;i++){const dt=1/30;const r=rollStep(x,z,vx,vz,dt,'green');x=r.x;z=r.z;vx=r.vx;vz=r.vz;if(i%2===0){pos.setXYZ(n++,x,hAt(H,x,z)+0.08,z);}if(Math.hypot(vx,vz)<0.15)break;}
   G.target={x:H.pin.x,z:H.pin.z};aimRing.visible=false;
  }else{
@@ -1214,23 +1234,23 @@ function rollStep(x,z,vx,vz,dt,s){
 }
 function meterSpeed(){const base=settings.diff==='easy'?85:settings.diff==='hard'?132:108;return base*(G.ci===PUTTER?0.75:1);}
 function sweetHalf(){const at=attrFor(G.ci,G.lie,carryOf(G.ci,G.lie));let s=0.8+at*0.035+(settings.diff==='easy'?1.2:settings.diff==='hard'?-0.5:0);if(G.lie==='rough')s*=0.85;if(G.lie==='sand'&&G.ci<9)s*=0.6;if(G.power>100)s*=0.5;return Math.max(0.6,s);}
-function jitter(){if(!G.pressure)return 0;const t=performance.now()/1000;return (Math.sin(t*23)+Math.sin(t*37)*0.6)*G.pressure*(100-career.attrs.men)*0.07;}
+function jitter(){if(!G.pressure)return 0;const t=performance.now()/1000;return (Math.sin(t*23)+Math.sin(t*37)*0.6)*G.pressure*(100-A('men'))*0.07;}
 function swingPress(){
  if(!G||paused)return;
  if(G.phase==='card'){continueAfterCard();return;}
  if(G.phase==='drive'){if(G.canExit)exitCart();return;}
  if(G.phase==='aim'){if(G.ci===PUTTER&&G.D<0.05)return;computeAuto();G.phase='up';G.m=0;G.power=0;G.view=false;sfx.tick();renderControls();tutEvent('start');return;}
- if(G.phase==='up'){if(G.ci===PUTTER)return;G.power=clamp(G.m,2,105);G.phase='down';sfx.tick();renderControls();tutEvent('power');return;}
- if(G.phase==='down'){execShot(G.m+jitter());return;}
+ if(G.phase==='up'){G.power=clamp(G.m,2,G.ci===PUTTER?100:105);G.phase='down';G.a=-AIM_HALF;G.aDir=1;sfx.tick();renderControls();tutEvent('power');return;}
+ if(G.phase==='down'){execShot(G.a+jitter());return;}
 }
 function execShot(err){
  const H=G.H,b=G.ball,club=CLUBS[G.ci],putt=!!club.putt;
  G.prev={x:b.p.x,y:b.p.y,z:b.p.z};G.prevLie=G.lie;G.strokes++;G.shotFromGreen=G.lie==='green';
  let msg='';
  if(putt){
-  const pe=0.02+(100-career.attrs.put)*0.0006,ae=0.004+(100-career.attrs.put)*0.00022;const pf=1+G.pressure*0.6;
-  const v0=G.autoV*(G.lie==='green'?1:1.3)*(1+randn()*pe*pf*0.5);
-  const a=G.aim+randn()*ae*pf;const dd=aimDir(a);b.v={x:dd.x*v0,y:0,z:dd.z*v0};b.mode='roll';b.curve={x:0,z:0};G.putts++;sfx.putt();
+  const sw=sweetHalf()*(G.tutorial?1.6:1);const eff=Math.abs(err)<=sw?0:Math.sign(err)*(Math.abs(err)-sw);
+  const v0=G.autoV*Math.sqrt(G.power/G.autoPow)*(G.lie==='green'?1:1.3)*(1+randn()*(100-A('put'))*0.0005);
+  const a=G.aim+eff*0.006+randn()*(100-A('put'))*0.00008;const dd=aimDir(a);b.v={x:dd.x*v0,y:0,z:dd.z*v0};b.mode='roll';b.curve={x:0,z:0};G.putts++;sfx.putt();
  }else{
   const sw=sweetHalf()*(G.tutorial?1.6:1);let eff=Math.abs(err)<=sw?0:Math.sign(err)*(Math.abs(err)-sw);
   if(err<-7.5)eff=Math.min(eff,-9);
@@ -1281,7 +1301,7 @@ function stepBall(dt){
    const r=rollStep(b.p.x,b.p.z,b.v.x,b.v.z,h,s);
    b.p.x=r.x;b.p.z=r.z;b.v.x=r.vx;b.v.z=r.vz;b.p.y=hAt(H,b.p.x,b.p.z)+0.07;
    const dp=Math.hypot(b.p.x-H.pin.x,b.p.z-H.pin.z);
-   if(dp<0.17){if(sp0<3.4){return holed();}else if(dp<0.1&&!b.lipped){b.lipped=true;const a=rand(-0.9,0.9),c=Math.cos(a),sn=Math.sin(a);const vx=b.v.x*c-b.v.z*sn,vz=b.v.x*sn+b.v.z*c;b.v.x=vx*0.45;b.v.z=vz*0.45;sfx.cup();flash('Lip out!');}}
+   if(dp<0.16){if(sp0<2.1||(sp0<3&&dp<0.07)){return holed();}else if(dp<0.11&&!b.lipped){b.lipped=true;const a=rand(-0.9,0.9),c=Math.cos(a),sn=Math.sin(a);const vx=b.v.x*c-b.v.z*sn,vz=b.v.x*sn+b.v.z*c;b.v.x=vx*0.45;b.v.z=vz*0.45;sfx.cup();flash('Lip out!');}}
    b.rollT=(b.rollT||0)+h;
    if(r.stop||b.rollT>30){b.mode='rest';G.restT=0.9;break;}
   }
@@ -1301,9 +1321,10 @@ function land(gy){
 }
 function penalty(kind){
  const b=G.ball,H=G.H;G.strokes++;b.v={x:0,y:0,z:0};b.curve={x:0,z:0};
- if(kind==='water'){sfx.splash();flash('Splash! +1 penalty');
-  let p={x:b.lastDry.x,z:b.lastDry.z};const dx=G.prev.x-p.x,dz=G.prev.z-p.z,l=Math.hypot(dx,dz)||1;
-  for(let k=0;k<60&&surfAt(H,p.x,p.z)==='water';k++){p.x+=dx/l;p.z+=dz/l;}p.x+=dx/l*1.5;p.z+=dz/l*1.5;
+ if(kind==='water'){sfx.splash();flash('Splash! +1 stroke · dropped 5 ft from the water');
+  let w=H.water.reduce((best,w)=>{const d=Math.hypot(b.p.x-w.x,b.p.z-w.z)-w.r;return !best||d<best.d?{w,d}:best;},null).w;
+  let ex=b.lastDry.x-w.x,ez=b.lastDry.z-w.z,l=Math.hypot(ex,ez);if(l<0.5){ex=G.prev.x-w.x;ez=G.prev.z-w.z;l=Math.hypot(ex,ez)||1;}
+  let p={x:w.x+ex/l*(w.r+1.67),z:w.z+ez/l*(w.r+1.67)};
   if(['water','ob'].includes(surfAt(H,p.x,p.z)))p={x:G.prev.x,z:G.prev.z};
   b.p={x:p.x,y:hAt(H,p.x,p.z)+0.07,z:p.z};}
  else{sfx.groan();flash('Out of bounds! +1 penalty');b.p={x:G.prev.x,y:G.prev.y,z:G.prev.z};}
@@ -1377,12 +1398,13 @@ function makeCart(teamCol){
  const wg=new THREE.CylinderGeometry(0.3,0.3,0.22,14);wg.rotateZ(Math.PI/2);
  for(const x of[-0.7,0.7])for(const z of[-0.85,0.85]){const w=new THREE.Mesh(wg,mat('#111827'));w.position.set(x,0.3,z);inner.add(w);}
  for(const x of[-0.45,0.45]){const l=bx(0.22,0.12,0.04,'#fef9c3');l.position.set(x,0.85,-1.26);inner.add(l);}
- g.rotation.order='YXZ';
+ g.rotation.order='YXZ';g.traverse(o=>{if(o.isMesh)o.castShadow=true;});
  return g;
 }
 function syncCart(){const c=G.cart,H=G.H,f=aimDir(c.yaw);const hf=hAt(H,c.x+f.x,c.z+f.z),hb=hAt(H,c.x-f.x,c.z-f.z);cartMesh.position.set(c.x,hAt(H,c.x,c.z),c.z);cartMesh.rotation.y=-c.yaw;cartMesh.rotation.x=Math.atan2(hf-hb,2);}
 function needDist(){const s=surfAt(G.H,G.ball.p.x,G.ball.p.z);return s==='green'||s==='fringe'?18:7;}
 function startDrive(){
+ G.inWater=false;
  setTimeout(()=>tutEvent('drive'),0);
  G.phase='drive';G.canExit=false;G.view=false;aimDots.visible=false;aimRing.visible=false;
  const u=golfer.userData;cartMesh.add(golfer);golfer.position.set(-0.32,0.15,0.18);golfer.rotation.set(0,Math.PI,0);u.P.rotation.z=0;u.T.rotation.y=0;u.A.rotation.x=-1.2;u.club.visible=u.shaft.visible=false;
@@ -1397,17 +1419,19 @@ function exitCart(){
 function driveUpdate(dt){
  const c=G.cart,H=G.H;
  const th=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),st=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
- const s=surfAt(H,c.x,c.z),top=s==='sand'?5:s==='rough'?11:s==='green'?7:15;
- if(th>0)c.v+=(c.v<0?14:8)*dt;else if(th<0)c.v-=(c.v>0?14:6)*dt;else c.v*=Math.exp(-1.6*dt);
- if(c.v>top)c.v=Math.max(top,c.v-10*dt);if(c.v<-5)c.v=-5;
- c.yaw+=st*1.7*dt*clamp(c.v/5,-1,1);
+ const s=surfAt(H,c.x,c.z);if(s==='water'){if(!G.inWater){G.inWater=true;sfx.splash();flash('💦 Splash! Wet cart: slow for 15 seconds');}G.wetT=15;}else G.inWater=false;
+ if(G.wetT>0)G.wetT-=dt;
+ const gm=1+(career.gear?career.gear.cart||0:0)*0.08;let top=(s==='sand'?10:s==='rough'?18:s==='green'?11:s==='water'?6:26)*gm;if(G.wetT>0)top=Math.min(top,9*gm);
+ if(th>0)c.v+=(c.v<0?18:13*gm)*dt;else if(th<0)c.v-=(c.v>0?18:7)*dt;else c.v*=Math.exp(-1.2*dt);
+ if(c.v>top)c.v=Math.max(top,c.v-14*dt);if(c.v<-7)c.v=-7;
+ c.yaw+=st*1.6*dt*clamp(c.v/6,-1,1)*(Math.abs(c.v)>16?0.8:1);
  const f=aimDir(c.yaw),nx=c.x+f.x*c.v*dt,nz=c.z+f.z*c.v*dt;
- let blocked=surfAt(H,nx,nz)==='water'||pathInfo(H,nx,nz).d>H.obD+20||nz>30;
+ let blocked=pathInfo(H,nx,nz).d>H.obD+25||nz>40;
  if(!blocked)for(const t of H.trees){if(Math.hypot(nx-t.x,nz-t.z)<1.4){blocked=true;break;}}
  if(blocked){if(Math.abs(c.v)>4)sfx.thud();c.v=-c.v*0.25;}else{c.x=nx;c.z=nz;}
  syncCart();
  const d=dist2(c,G.ball.p);G.canExit=d<=needDist();if(G.canExit)tutEvent('arrive');
- $('hint').textContent=G.canExit?`🛑 You're at your ball! Press ${touchMode?'GET OUT':'E or Space'} to get out`:`🛺 Drive to your ball · ${Math.round(d)} yd away`;
+ $('hint').textContent=(G.wetT>0&&!G.canExit?`💦 Wet cart! Slow for ${Math.ceil(G.wetT)}s · `:'')+(G.canExit?`🛑 You're at your ball! Press ${touchMode?'GET OUT':'E or Space'} to get out`:`🛺 Drive to your ball · ${Math.round(d)} yd away`);
 }
 
 /* ================= TUTORIAL ================= */
@@ -1415,13 +1439,13 @@ const TUT=[
  {id:'aim',txt:()=>`Welcome! First, <b>aim</b>. ${touchMode?'Use the ◀ AIM ▶ buttons':'Drag the mouse left/right (or A / D)'} to point at the <b>white ring</b>. That ring is where the ball lands.`},
  {id:'club',txt:()=>`The <b>club</b> sets how far you can hit. ${touchMode?'Tap CLUB ▲ / ▼':'Press W or S'} to try a different club. (It picks a good one for you each shot.)`},
  {id:'start',txt:()=>`Now <b>swing</b>! ${touchMode?'Tap SWING':'Press Space (or click)'} to start. The bar at the bottom will start filling.`},
- {id:'power',txt:()=>`<b>Power:</b> the bar is filling up! ${touchMode?'Tap SWING':'Press Space'} when it reaches the <b style="color:#ffd166">YELLOW line</b>. That's the perfect power to reach the white ring.`},
- {id:'shot',txt:()=>`<b>Accuracy:</b> the marker slides back left. ${touchMode?'Tap SWING':'Press Space'} when it's on the <b>WHITE line</b>. Early = slices right, late = hooks left. (It's slowed down for this lesson.)`},
+ {id:'power',txt:()=>`<b>POWER bar</b> (top) is filling up! ${touchMode?'Tap SWING':'Press Space'} when it reaches the <b style="color:#ffd166">YELLOW line</b>. That's the perfect power to reach the white ring.`},
+ {id:'shot',txt:()=>`<b>AIM bar</b> (bottom): the marker slides back and forth. ${touchMode?'Tap SWING':'Press Space'} when it's in the <b>WHITE center</b>. Left side = ball goes left, right side = ball goes right. (Slowed down for this lesson.)`},
  {id:'drive',txt:()=>`Nice shot! ${touchMode?'Hold SWING':'Hold Space'} while the ball flies to speed it up. Wait for it to stop...`},
  {id:'arrive',txt:()=>`Hop in the <b>golf cart</b>! ${touchMode?'GAS / REVERSE to go, ◀ STEER ▶ to turn':'W = gas, S = brake/reverse, A / D = steer'}. Follow the dotted line on the map to your ball.`},
  {id:'exit',txt:()=>`You made it! ${touchMode?'Tap GET OUT':'Press E (or Space)'} to get out of the cart.`},
- {id:'green',txt:()=>`Keep going! Do the same 3 presses: <b>start</b> → <b>yellow</b> → <b>white</b>. Get the ball onto the <b>green</b> (the smooth light-green circle).`},
- {id:'holed',txt:()=>`You're on the green! <b>Putting</b> is easy: power is set for you. Just line up the <b>dotted line</b> with the hole (it shows how the ball curves on slopes), then ${touchMode?'tap SWING':'press Space'} once.`},
+ {id:'green',txt:()=>`Keep going! Do the same 3 presses: <b>start</b> → <b>POWER on yellow</b> → <b>AIM on white</b>. Get the ball onto the <b>green</b> (the smooth light-green circle).`},
+ {id:'holed',txt:()=>`You're on the green! <b>Putting:</b> line up the <b>dotted line</b> with the hole (it shows how the ball curves on slopes). Then same two bars: <b>POWER</b> on yellow (too much and it lips out!), <b>AIM</b> in the white.`},
  {id:'done',txt:()=>`🏆 That's golf! Fewer strokes = better score. Par is the target. Now go win some tournaments!`}
 ];
 function tutShow(){if(!G||!G.tutorial)return;const st=TUT[G.tut.step];if(!st){$('tut').style.display='none';return;}$('tut').style.display='block';$('tutTx').innerHTML=st.txt();$('tutN').textContent=`Step ${Math.min(G.tut.step+1,TUT.length)} of ${TUT.length}`;const el=$('tut');el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');}
@@ -1430,7 +1454,7 @@ function tutEvent(ev,amt){
  if(!G||!G.tutorial||!G.tut)return;const st=TUT[G.tut.step];if(!st)return;
  if(ev==='aim'&&st.id==='aim'){G.tut.aimed+=amt||0;if(G.tut.aimed>0.12)tutGo('club');}
  else if(ev==='club'&&st.id==='club')tutGo('start');
- else if(ev==='start'&&G.ci!==PUTTER&&['aim','club','start'].includes(st.id))tutGo('power');
+ else if(ev==='start'&&['aim','club','start'].includes(st.id))tutGo('power');
  else if(ev==='power'&&st.id==='power')tutGo('shot');
  else if(ev==='shot'&&G.ci!==PUTTER&&['power','shot'].includes(st.id))tutGo('drive');
  else if(ev==='drive')tutGo('arrive');
@@ -1447,7 +1471,7 @@ function endTutorial(){
  inGame=false;G=null;$('tut').style.display='none';$('hud').classList.remove('show');$('drv').classList.remove('show');
  if(golfer)golfer.visible=false;if(cartMesh)cartMesh.visible=false;trail.visible=false;aimDots.visible=false;aimRing.visible=false;
  career.tutDone=true;save();
- showInfo(`<h2>TUTORIAL COMPLETE 🎓</h2><div class="card" style="text-align:center;font-size:15px;line-height:1.6">Remember the swing:<br><b>1)</b> Press to start<br><b>2)</b> Press on the <b style="color:#ffd166">yellow line</b> for power<br><b>3)</b> Press on the <b>white line</b> to hit it straight<br><br>Putts: just aim the dotted line and press once.<br>You can replay the tutorial from the career menu anytime.</div><button class="btn green" onclick="showHub()">Let's Play</button>`);
+ showInfo(`<h2>TUTORIAL COMPLETE 🎓</h2><div class="card" style="text-align:center;font-size:15px;line-height:1.6">Remember the swing:<br><b>1)</b> Press to start<br><b>2)</b> POWER bar: press on the <b style="color:#ffd166">yellow line</b><br><b>3)</b> AIM bar: press in the <b>white center</b><br><br>Putts work the same way. Line up the dotted line first.<br>You can replay the tutorial from the career menu anytime.</div><button class="btn green" onclick="showHub()">Let's Play</button>`);
 }
 function skipTutorial(){if(!G||!G.tutorial)return;endTutorial();}
 
@@ -1460,11 +1484,10 @@ function update(dt){
   const r=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);
   if(r){const rate=(keys.ShiftLeft||keys.ShiftRight)?0.12:(G.ci===PUTTER?0.3:0.75);G.aim+=r*rate*dt;placeGolfer();updateAim();tutEvent('aim',Math.abs(r*rate*dt));}
  }else if(G.phase==='up'){
-  if(G.ci===PUTTER){G.m+=90*dt;if(G.m>=G.autoPow){G.m=G.autoPow;G.power=G.autoPow;execShot(0);}}
-  else{G.m+=meterSpeed()*(G.tutorial?0.75:1)*dt;if(G.m>=105){G.m=105;swingPress();}}
+  const cap=G.ci===PUTTER?100:105;G.m+=meterSpeed()*(G.tutorial?0.75:1)*dt;if(G.m>=cap){G.m=cap;swingPress();}
   const u=golfer.userData;u.P.rotation.z=-Math.min(G.m,105)/100*(G.ci===PUTTER?0.45:2.35);u.T.rotation.y=-Math.min(G.m,100)/100*(G.ci===PUTTER?0:0.6);
  }else if(G.phase==='down'){
-  G.m-=meterSpeed()*1.15*(G.tutorial?0.75:1)*dt;if(G.m<-8){G.m=-8;execShot(-8);}
+  G.a+=G.aDir*aimSpeed()*dt;if(G.a>AIM_HALF){G.a=AIM_HALF;G.aDir=-1;}if(G.a<-AIM_HALF){G.a=-AIM_HALF;G.aDir=1;}
  }
  if(G.phase==='flight'||G.phase==='holed'){
   if(G.anim<1){G.anim=Math.min(1,G.anim+dt*4);const u=golfer.userData,t=G.anim,top=-Math.min(G.power,105)/100*(G.ci===PUTTER?0.45:2.35),end=G.ci===PUTTER?0.4:2.2;u.P.rotation.z=lerp(top,end,sstep(t));u.T.rotation.y=lerp(G.ci===PUTTER?0:-0.6,G.ci===PUTTER?0:0.7,sstep(t));}
@@ -1481,6 +1504,7 @@ function update(dt){
  const sh=ballMesh.userData.shadow;sh.position.set(b.p.x,hAt(H,b.p.x,b.p.z)+0.08,b.p.z);sh.visible=b.mode==='air';
  if(flagCloth){const t=performance.now()/1000,wa=Math.atan2(G.wind.z,G.wind.x);flagCloth.rotation.y=-wa+Math.sin(t*3)*0.15;flagCloth.position.set(H.pin.x+Math.cos(wa)*0.4,H.pinY+2.35,H.pin.z+Math.sin(wa)*0.4);}
  updateCam(dt);meterUI();drawMini();
+ {const f=G.phase==='drive'?G.cart:b.p;followSun(f.x,f.z);}
  G.hudT=(G.hudT||0)-dt;if(G.hudT<=0){G.hudT=0.15;updateHUD();}
  if(Math.random()<dt*0.08)sfx.bird();
 }
@@ -1508,26 +1532,25 @@ function updateCam(dt){
 }
 function meterUI(){
  const on=G.phase==='aim'||G.phase==='up'||G.phase==='down';$('meter').classList.toggle('on',on);if(!on)return;
- const toX=m=>((m+8)/113*100)+'%',putt=G.ci===PUTTER,key=touchMode?'tap SWING':'Space or click';
- $('mPow').style.display='block';$('mPow').style.left=toX(G.autoPow);
- if(putt){$('mSnap').style.display='none';$('mSweet').style.display='none';
-  $('mMark').style.left=toX(G.phase==='up'?G.m:0);$('mFill').style.width=(Math.min(G.phase==='up'?G.m:G.autoPow,100)/113*100)+'%';
-  $('mTxt').textContent=G.phase==='up'?'Putting...':`Putt · ${G.pmax} yd · power is set for you · line up the dotted line, then ${key}`;
-  $('mLab').innerHTML='<span>AUTO PUTT</span><span></span><span></span>';return;}
- const mm=G.phase==='down'?G.m+jitter():G.m;
- $('mSnap').style.display='block';$('mSnap').style.left=toX(0);
- const sw=sweetHalf()*(G.tutorial?1.6:1);$('mSweet').style.display='block';$('mSweet').style.left=toX(-sw);$('mSweet').style.width=(sw*2/113*100)+'%';
- $('mMark').style.left=toX(G.phase==='aim'?0:mm);
- const pw=G.phase==='down'?G.power:G.phase==='up'?G.m:0;$('mFill').style.width=(Math.min(pw,105)/113*100)+'%';
- const best=Math.round(carryOf(G.ci,G.lie)*G.autoPow/100);
+ const putt=G.ci===PUTTER,key=touchMode?'tap SWING':'Space or click';
+ const pw=G.phase==='up'?G.m:G.phase==='down'?G.power:0;
+ $('pFill').style.width=(Math.min(pw,105)/105*100)+'%';$('pBest').style.left=(G.autoPow/105*100)+'%';$('pMark').style.left=(Math.min(pw,105)/105*100)+'%';
+ const dist=putt?G.pmax*Math.min(pw,100)/100:carryOf(G.ci,G.lie)*Math.min(pw,100)/100;
+ $('pVal').textContent=pw?`${putt?dist.toFixed(1):Math.round(dist)} yd`:`${putt?G.puttDist:Math.round(carryOf(G.ci,G.lie)*G.autoPow/100)} yd`;
+ const sw=sweetHalf()*(G.tutorial?1.6:1),ax=v=>((v+AIM_HALF)/(2*AIM_HALF)*100)+'%';
+ $('aSweet').style.left=ax(-sw);$('aSweet').style.width=(sw/AIM_HALF*50)+'%';
+ const am=G.phase==='down'?G.a+jitter():0;$('aMark').style.left=ax(clamp(am,-AIM_HALF,AIM_HALF));
+ $('aBar').classList.toggle('dim',G.phase!=='down');$('pBar').classList.toggle('dim',G.phase==='down');
+ $('aVal').textContent=G.phase==='down'?(Math.abs(am)<=sw?'STRAIGHT':am<0?'◀ LEFT':'RIGHT ▶'):'';
  let t='';
- if(G.phase==='aim')t=`${CLUBS[G.ci].n} · ${key} to start your swing`;
- else if(G.phase==='up')t=`${Math.round(carryOf(G.ci,G.lie)*Math.min(G.m,100)/100)} yd · press when it hits the YELLOW line (${best} yd)`;
- else t='Now press on the WHITE line to hit it straight!';
+ if(G.phase==='aim')t=putt?`Putt · ${G.puttDist} yd · ${key} to start`:`${CLUBS[G.ci].n} · ${key} to start your swing`;
+ else if(G.phase==='up')t='POWER: press when it hits the YELLOW line';
+ else t='AIM: press when the marker is in the WHITE center';
  if(G.pressure>0.5)t='😰 Pressure · '+t;
  $('mTxt').textContent=t;
- $('mLab').innerHTML='<span>◀ HOOK · SLICE ▶</span><span>🟡 BEST POWER</span><span>100%</span>';
 }
+const AIM_HALF=15;
+function aimSpeed(){return (settings.diff==='easy'?20:settings.diff==='hard'?34:26)*(G.ci===PUTTER?0.8:1)*(G.tutorial?0.7:1);}
 function windArrow(){const d=aimDir(G.aim),f=G.wind.x*d.x+G.wind.z*d.z,r=G.wind.x*Math.cos(G.aim)+G.wind.z*Math.sin(G.aim);return Math.atan2(r,f)*180/Math.PI;}
 function updateHUD(){
  if(!G||!G.H)return;const H=G.H,putt=G.ci===PUTTER;
@@ -1535,7 +1558,7 @@ function updateHUD(){
  $('sbTot').textContent=fmtPar(G.tp+(G.phase==='holed'||G.phase==='card'?0:0));$('sbStk').textContent=G.phase==='holed'||G.phase==='card'?G.strokes:G.strokes+1;
  const lie=G.phase==='flight'?'—':SURF_NAME[G.lie]||G.lie;
  $('shot').innerHTML=`<div class="cl">${CLUBS[G.ci].s} <span style="font-size:13px;opacity:.75">${CLUBS[G.ci].n}</span></div>
- <div class="ln"><span>${putt?'Putt':'Full carry'}</span><b>${putt?G.pmax:Math.round(carryOf(G.ci,G.lie))} yd</b></div>
+ <div class="ln"><span>${putt?'Putt range':'Full carry'}</span><b>${putt?G.pmax:Math.round(carryOf(G.ci,G.lie))} yd</b></div>
  <div class="ln"><span>To pin</span><b>${G.phase==='flight'?Math.round(dist2(G.ball.p,H.pin)):Math.round(G.D)} yd</b></div>
  <div class="ln"><span>Lie</span><b>${lie}</b></div>
  <div class="ln"><span>Wind</span><b>${G.wind.mph?`<span id="windA" style="transform:rotate(${windArrow()}deg)">⬆</span> ${G.wind.mph} mph`:'Calm'}</b></div>`;
@@ -1558,12 +1581,12 @@ function renderControls(){
  document.querySelectorAll('#acts .ab2').forEach(b=>b.textContent=lab[b.dataset.a]);
  if(G.phase==='drive'){el.innerHTML=`<div class="ct">GOLF CART</div><div class="r"><kbd>W / S</kbd><span>Gas / brake + reverse</span></div><div class="r"><kbd>A / D</kbd><span>Steer left / right</span></div><div class="r"><kbd>E / SPACE</kbd><span>Get out when you reach your ball</span></div><div class="r"><kbd>TAB</kbd><span>Leaderboard</span></div><div class="r"><kbd>ESC</kbd><span>Pause</span></div><div class="r" style="color:#d9ff8a;font-weight:800;margin-top:7px">▶ Drive to your ball (white dot on the map). No carts in the water!</div>`;return;}
  const putt=G.ci===PUTTER;let now='';
- if(G.phase==='aim')now=putt?'Line up the dotted line with the hole, then putt':'Aim at the white ring, then press SPACE';else if(G.phase==='up')now='Press SPACE on the yellow line';else if(G.phase==='down')now='Press SPACE on the white line';else if(G.phase==='flight')now='Hold SPACE to speed up';else now='';
+ if(G.phase==='aim')now=putt?'Line up the dotted line with the hole, then press SPACE':'Aim at the white ring, then press SPACE';else if(G.phase==='up')now='POWER bar: press SPACE on the yellow line';else if(G.phase==='down')now='AIM bar: press SPACE in the white center';else if(G.phase==='flight')now='Hold SPACE to speed up';else now='';
  el.innerHTML=`<div class="ct">CONTROLS</div>
  <div class="r"><kbd>A / D</kbd><span>Aim left / right (hold Shift for fine aim)</span></div>
  <div class="r"><kbd>DRAG MOUSE</kbd><span>Aim (or A / D)</span></div>
  <div class="r"><kbd>W / S</kbd><span>Change club</span></div>
- <div class="r"><kbd>SPACE / CLICK</kbd><span>${putt?'Putt (power is set for you)':'1) start 2) stop on yellow 3) stop on white'}</span></div>
+ <div class="r"><kbd>SPACE / CLICK</kbd><span>1) start 2) POWER bar on yellow 3) AIM bar on white</span></div>
  <div class="r"><kbd>V</kbd><span>Overhead view</span></div>
  <div class="r"><kbd>TAB</kbd><span>Leaderboard</span></div>
  <div class="r"><kbd>ESC</kbd><span>Pause</span></div>
@@ -1620,7 +1643,7 @@ let menuH=null,menuT=0;
 function menuCam(dt){
  if(!menuH)return;menuT+=dt*0.05;const H=menuH;const t=(Math.sin(menuT)+1)/2*0.85+0.05;
  const i=Math.floor(t*50),p=H.path[i];const q=H.path[Math.min(50,i+6)];
- camera.position.set(p.x+Math.sin(menuT*2)*18,hAt(H,p.x,p.z)+16,p.z+18);camera.lookAt(q.x,hAt(H,q.x,q.z),q.z);
+ camera.position.set(p.x+Math.sin(menuT*2)*18,hAt(H,p.x,p.z)+16,p.z+18);camera.lookAt(q.x,hAt(H,q.x,q.z),q.z);followSun(q.x,q.z);
 }
 let last=performance.now();
 function loop(now){
