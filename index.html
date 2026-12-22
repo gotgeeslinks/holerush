@@ -188,6 +188,32 @@ body.touch #lbMini{display:none}
 #tut .tb{display:flex;justify-content:space-between;align-items:center;font-size:11px;opacity:.85}
 #tut button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;padding:3px 8px;font:700 11px system-ui,sans-serif;cursor:pointer}
 #tut.pop{animation:tp .35s}@keyframes tp{0%{transform:translateX(-50%) scale(.9)}100%{transform:translateX(-50%) scale(1)}}
+/* ===== per-game theme ===== */
+html,body{background:#0e2a1c;font-family:Georgia,'Times New Roman',serif}
+.screen{background:linear-gradient(180deg,rgba(10,32,22,.85),rgba(10,32,22,.95))}
+.logo{font-style:normal;font-weight:700;letter-spacing:6px;text-transform:uppercase;background:linear-gradient(180deg,#f5efe0,#d9b75a);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 3px 0 #06160e)}
+.sub{color:#d9b75a;letter-spacing:8px}
+.btn{border-radius:4px;background:#f5efe0;color:#0e2a1c;border:1px solid #d9b75a;box-shadow:0 3px 0 #8a7232;font-family:Georgia,serif;letter-spacing:2px;font-weight:700}
+.btn:active{box-shadow:0 1px 0 #8a7232}
+.btn.green{background:#d9b75a;color:#0e2a1c;box-shadow:0 3px 0 #6e5a22}
+.btn.alt{background:transparent;color:#f5efe0;border:1px solid rgba(245,239,224,.45);box-shadow:none}
+.card{border-radius:3px;background:rgba(245,239,224,.05);border:1px solid rgba(245,239,224,.22);border-top:3px solid #d9b75a}
+h2{font-style:normal;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#f5efe0}
+h3{font-family:Georgia,serif;color:#d9b75a;opacity:1;font-style:italic;text-transform:none;letter-spacing:1px;font-size:14px}
+.ovr{border-radius:3px;border:1px solid #d9b75a;background:rgba(217,183,90,.12)}
+.ovr b{color:#f5efe0;font-family:Georgia,serif}
+.bar{border-radius:0;height:6px}.bar i{background:#d9b75a}
+.jn{border-radius:50%;border:2px solid #d9b75a}
+.opt{border-radius:3px}.opt.sel{border-color:#d9b75a;background:rgba(217,183,90,.14)}
+.tag{border-radius:2px;border-color:#d9b75a;color:#f5efe0;background:rgba(217,183,90,.18)}
+.big{font-style:normal;font-family:Georgia,serif}
+@media (min-width:900px){
+ #hub.show{flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:0 14px;padding-left:max(14px,calc(50% - 480px));padding-right:max(14px,calc(50% - 480px))}
+ #hub>.card{max-width:none;flex:1 1 400px}
+ #hub>.btn,#hub>.row{flex:1 1 100%}
+ #hub>.row{display:flex;justify-content:center}
+ #hub>.btn.red{flex:0 0 auto;min-width:200px}
+}
 </style>
 </head>
 <body>
@@ -271,18 +297,30 @@ const SCHOOLS=[
  {name:'Southport Mariners',short:'Southport',abbr:'SPM',color:'#b91c1c',alt:'#f2f2f2'}
 ];
 const PROGRAMS=[
- {name:'Palm Coast University',short:'Palm Coast',abbr:'PCU',color:'#0f766e',alt:'#fef3c7',tier:5},
- {name:'Oak Valley State',short:'Oak Valley',abbr:'OVS',color:'#7f1d1d',alt:'#f5f5f5',tier:5},
- {name:'Desert Pines University',short:'Desert Pines',abbr:'DPU',color:'#c2410c',alt:'#1c1917',tier:5},
- {name:'Northern Lakes College',short:'Northern Lakes',abbr:'NLC',color:'#1e3a8a',alt:'#fbbf24',tier:4},
- {name:'Magnolia Tech',short:'Magnolia',abbr:'MGT',color:'#9d174d',alt:'#fce7f3',tier:4},
- {name:'Summit Ridge University',short:'Summit Ridge',abbr:'SRU',color:'#334155',alt:'#cbd5e1',tier:4},
- {name:'Prairie State',short:'Prairie',abbr:'PRS',color:'#78350f',alt:'#fef3c7',tier:3},
- {name:'Coastal Bay College',short:'Coastal Bay',abbr:'CBC',color:'#0369a1',alt:'#e0f2fe',tier:3},
- {name:'Iron Hills University',short:'Iron Hills',abbr:'IHU',color:'#374151',alt:'#f59e0b',tier:3},
- {name:'Riverbend College',short:'Riverbend',abbr:'RBC',color:'#14532d',alt:'#facc15',tier:2},
- {name:'Copper Canyon State',short:'Copper Canyon',abbr:'CCS',color:'#9a3412',alt:'#fafaf9',tier:2},
- {name:'Bayside College',short:'Bayside',abbr:'BYC',color:'#2563eb',alt:'#ffffff',tier:2}
+ {name:'Palm Coast University',short:'Palm Coast',abbr:'PCU',color:'#0e7490',alt:'#fde047',tier:5,vibe:'Home course hosts a pro event every spring'},
+ {name:'Oak Valley State',short:'Oak Valley',abbr:'OVS',color:'#14532d',alt:'#facc15',tier:5,vibe:'Six national titles, a 36-hole campus course'},
+ {name:'Desert Pines University',short:'Desert Pines',abbr:'DPU',color:'#7c2d12',alt:'#fed7aa',tier:5,vibe:'Desert target golf, perfect weather all year'},
+ {name:'Augustine Hall University',short:'Augustine Hall',abbr:'AHU',color:'#4c1d95',alt:'#e9d5ff',tier:5,vibe:'Old private school, famous alumni on tour'},
+ {name:'Pacific Bluffs University',short:'Pacific Bluffs',abbr:'PBU',color:'#78350f',alt:'#fef3c7',tier:5,vibe:'Cliffside links course, wind every single day'},
+ {name:'Bayou Lakes State',short:'Bayou Lakes',abbr:'BLS',color:'#334155',alt:'#cbd5e1',tier:5,vibe:'Humid, loud, and full of future tour players'},
+ {name:'Northern Lakes College',short:'Northern Lakes',abbr:'NLC',color:'#c2410c',alt:'#1c1917',tier:4,vibe:'Snow until April, indoor sim center all winter'},
+ {name:'Magnolia Tech',short:'Magnolia',abbr:'MTE',color:'#1e40af',alt:'#e2e8f0',tier:4,vibe:'Southern charm and lightning-fast greens'},
+ {name:'Summit Ridge University',short:'Summit Ridge',abbr:'SRU',color:'#9a3412',alt:'#fafaf9',tier:4,vibe:'Mountain golf, the ball flies 10% farther'},
+ {name:'Heritage A&M',short:'Heritage',abbr:'HA&',color:'#2563eb',alt:'#ffffff',tier:4,vibe:'Proud HBCU program with a historic home course'},
+ {name:'Tidewater University',short:'Tidewater',abbr:'TUN',color:'#065f46',alt:'#a7f3d0',tier:4,vibe:'Marsh holes, alligators, firm fairways'},
+ {name:'Kingsbury College',short:'Kingsbury',abbr:'KCO',color:'#86198f',alt:'#fae8ff',tier:4,vibe:'Tiny Ivy-style school with a legendary coach'},
+ {name:'Prairie State',short:'Prairie',abbr:'PST',color:'#b45309',alt:'#111827',tier:3,vibe:'Windy plains course teaches you to flight the ball low'},
+ {name:'Coastal Bay College',short:'Coastal Bay',abbr:'CBC',color:'#0f172a',alt:'#f59e0b',tier:3,vibe:'Beach campus, links-style practice holes'},
+ {name:'Iron Hills University',short:'Iron Hills',abbr:'IHU',color:'#be123c',alt:'#fde68a',tier:3,vibe:'Blue-collar team that grinds out every round'},
+ {name:'Valor Air Force Academy',short:'Valor',abbr:'VAF',color:'#047857',alt:'#fefce8',tier:3,vibe:'Service academy: 6am tee times, perfect discipline'},
+ {name:'Cactus Flats State',short:'Cactus Flats',abbr:'CFS',color:'#6d28d9',alt:'#fde047',tier:3,vibe:'Desert muni course, cheap range balls, endless practice'},
+ {name:'Harborlight University',short:'Harborlight',abbr:'HUN',color:'#0369a1',alt:'#fef9c3',tier:3,vibe:'Lighthouse on the 18th hole, foggy mornings'},
+ {name:'Riverbend College',short:'Riverbend',abbr:'RCO',color:'#a16207',alt:'#1c1917',tier:2,vibe:'Small program, chance to play right away'},
+ {name:'Copper Canyon State',short:'Copper Canyon',abbr:'CCS',color:'#991b1b',alt:'#e5e7eb',tier:2,vibe:'Canyon course with crazy elevation changes'},
+ {name:'Bayside College',short:'Bayside',abbr:'BCO',color:'#155e75',alt:'#f0abfc',tier:2,vibe:'Nine-hole home course, big heart'},
+ {name:'Juniper Junior College',short:'Juniper JC',abbr:'JJC',color:'#3f6212',alt:'#ecfccb',tier:2,vibe:'Two-year school: post scores, then transfer up'},
+ {name:'Lakeshore Christian College',short:'Lakeshore',abbr:'LCC',color:'#9f1239',alt:'#f5f5f5',tier:2,vibe:'Quiet lake campus, coach caddies for you'},
+ {name:'Timberline Tech',short:'Timberline',abbr:'TTE',color:'#1d4ed8',alt:'#f8fafc',tier:2,vibe:'Brand-new program looking for its first star'}
 ];
 const SPONSORS=[
  {name:'Rush Golf',short:'Rush Golf',abbr:'RSH',color:'#16a34a',alt:'#f0fdf4'},
@@ -531,7 +569,7 @@ function startCareer(){
  cr.ok=false;
  newCareer(name,cr.pos,nick,cr.gym);
  showInfo(`<h2>WELCOME TO THE TEAM</h2><div class="card"><div class="pl"><div class="jn" style="background:${career.team.color};color:${career.team.alt}">${career.pos}</div><div><div class="nm">${escH(name)}</div><div class="mt">${nick?`"${escH(nick)}" · `:''}${POS_INFO[career.pos][0]} · ${career.team.name}</div></div><div class="ovr"><b>${ovr()}</b><span>OVR</span></div></div></div>
- <div class="card" style="font-size:14px;line-height:1.5">You're a 15-year-old freshman with a hand-me-down bag of clubs. Play well, make birdies and earn skill points to train.<br><br>🏫 <b>High School</b> → 4 seasons, start on JV, chase the State Championship<br>🎓 <b>College</b> → the NCAA Championship, then turn pro<br>🏆 <b>Pro Tour</b> → sponsors, majors, the Hall of Fame</div>
+ <div class="card" style="font-size:14px;line-height:1.5">You're 15 and you caddie at Briar Ridge Country Club for $40 a bag. You can't afford a membership, but Mr. Odell the caddie master lets caddies play on Monday mornings.<br><br>🏫 <b>High School</b> → 4 seasons, start on JV, chase the State Championship<br>🎓 <b>College</b> → the NCAA Championship, then turn pro<br>🏆 <b>Pro Tour</b> → sponsors, majors, the Hall of Fame</div>
  <button class="btn green" onclick="showHub()">Let's Go</button>`);
 }
 function showHub(){
@@ -627,47 +665,54 @@ function buyGear(k){const c=career,g=gearOf(),lv=g[k]||0,nx=GEAR_TIERS[lv+1];if(
 
 /* ================= STORY ================= */
 function bump(c,k,n){c.attrs[k]=clamp(c.attrs[k]+n,10,99);}
+function setOvrTo(c,target){const cur=ovr(c);if(cur<=0)return;const f=target/cur;for(const k in c.attrs)c.attrs[k]=clamp(Math.round(c.attrs[k]*f),5,99);let tries=0;while(ovr(c)!==target&&tries++<40){const dir=ovr(c)<target?1:-1;for(const k of POS_ATTRS[c.pos].slice(0,3))c.attrs[k]=clamp(c.attrs[k]+dir,5,99);}}
 function bumpTop(c,count,n){POS_ATTRS[c.pos].slice(0,count).forEach(k=>bump(c,k,n));}
 function setRival(c,st){c.rival=c.rival||{};c.rival[st]=true;}
 const STORY=[
- {id:'hs1',when:c=>c.stage==='HS'&&c.year===1&&c.week===0,speaker:'Coach "Doc" Whitfield',title:'Tryouts',
-  text:c=>`Coach Whitfield watches you hit three drives. He writes something on his clipboard and doesn't look up.<br><br>"${escH(c.name)}. Freshman. You're on JV. Every kid on varsity earned that spot, and you'll have to take one from somebody."<br><br>Your dad is in the parking lot, pretending not to watch.<br><br><b>Make birdies and finish high to earn the coach's trust and move up.</b>`,
-  choices:[{label:'Live on the driving range',res:'You hit balls until the range picker chases you off.',fx:c=>{bumpTop(c,2,1);return '+1 to your top two skills';}},
-           {label:'Live on the putting green',res:'Three-footers, a hundred in a row, every night.',fx:c=>{bump(c,'put',2);return '+2 Putting';}}]},
- {id:'hs1rival',when:c=>c.stage==='HS'&&c.year===1&&c.week===2,speaker:'Your teammate Benny',title:'The Kid From the Club',
-  text:c=>{setRival(c,'HS');return `Benny shows you a scoreboard on his phone. One name is always at the top.<br><br>"That's <span class="rv">${RIVAL}</span>. His dad owns a country club. He's had a swing coach since he was six. Everyone says you're the second best freshman in the state."<br><br>Second. <b>He plays in every event from now on. Beat him.</b>`;}},
- {id:'hs2',when:c=>c.stage==='HS'&&c.year===2&&c.week===0,speaker:'Coach "Doc" Whitfield',title:'The Lineup',
-  text:c=>c.role>=1?`The varsity lineup goes up on the clubhouse door. Your name is on it.<br><br>Coach doesn't smile. "Don't make me regret it."`:`The varsity lineup goes up. You're still on JV.<br><br>Coach catches you staring. "Go low. I'm watching every card you turn in."`},
- {id:'hs4var',when:c=>c.stage==='HS'&&c.year===4&&c.week===0&&c.seniorBump,speaker:'Coach "Doc" Whitfield',title:'Senior Year',
-  text:c=>`Coach has one rule he never breaks: seniors play varsity.<br><br>"You're in the lineup," he says. "Where you play in it is still up to you."`},
- {id:'hs3',when:c=>c.stage==='HS'&&c.year===3&&c.week===0,speaker:'Dad',title:'The Scout',
-  text:c=>`Dad spreads letters across the kitchen table. Camp invites. A handwritten note from a college coach.<br><br>"A college coach is coming to your <b>4th event</b>," he says. "No pressure."<br><br>There is a lot of pressure. <b>Finish in the top 10 there to impress the scout.</b>`},
- {id:'hs4',when:c=>c.stage==='HS'&&c.year===4&&c.week===0,speaker:'Coach "Doc" Whitfield',title:'The Keys',
-  text:c=>`On the first day of senior year, Coach hands you a key to the cart barn.<br><br>"Four years ago you couldn't hit a fairway. Now the freshmen copy your pre-shot routine. How are you going to lead them?"`,
-  choices:[{label:'Lead by example',res:'First on the range, last off the green. The team follows.',fx:c=>{c.sp+=2;return '+2 skill points';}},
-           {label:'Play practice rounds with the freshmen',res:'Teaching them makes you think. Your head game gets sharper.',fx:c=>{bump(c,'men',3);return '+3 Mental';}}]},
- {id:'el1',when:c=>c.stage==='EL'&&c.year===1&&c.week===0,speaker:'Coach Alvarez',title:'Small Fish, Big Pond',
-  text:c=>`${c.team.name} has 12 golfers and every one of them won their state. You're redshirting.<br><br>Coach Alvarez doesn't learn your name for a week. "You've got talent. Everyone here has talent. What will you do that they won't?"`,
+ {id:'g_hs1',when:c=>c.stage==='HS'&&c.year===1&&c.week===0,speaker:'Mr. Odell, caddie master',title:'The Caddie Shack',
+  text:c=>`Mr. Odell has run the caddie shack at Briar Ridge for 38 years. He's seen you hit balls behind the maintenance barn.<br><br>"Doc Whitfield coaches the high school team. I told him about you," he says. "He put you on JV. That's a start."<br><br><b>Shoot low scores to move up the lineup.</b>`,
+  choices:[{label:'Carry double bags all summer',res:'Twice the money. You buy real wedges with tips.',fx:c=>{bump(c,'shg',2);bump(c,'irn',1);return '+2 Short Game, +1 Iron Play';}},
+           {label:'Study every green you caddie',res:'You learn every slope at Briar Ridge by heart.',fx:c=>{bump(c,'put',2);bump(c,'men',1);return '+2 Putting, +1 Mental';}}]},
+ {id:'g_hs1rival',when:c=>c.stage==='HS'&&c.year===1&&c.week===2,speaker:'On the 18th green',title:'The Member\'s Son',
+  text:c=>{setRival(c,'HS');return `Today you caddie for <span class="rv">${RIVAL}</span>, a freshman whose dad owns half the club. He shoots 71, tips you five dollars and says, "Rake that bunker better next time."<br><br>Odell sees your face. "Beat him with a scorecard, not your mouth." <b>${RIVAL} plays in your events.</b>`;}},
+ {id:'g_hs2',when:c=>c.stage==='HS'&&c.year===2&&c.week===0,speaker:'Doc Whitfield',title:'The Lineup',
+  text:c=>c.role>=1?`Doc posts the varsity lineup on the pro shop window. Your name is on it.<br><br>Odell buys you a hot dog at the turn to celebrate. It's the first time you've ever seen him spend money.`:`Doc posts the varsity lineup. You're not on it yet.<br><br>Odell hands you a bucket of balls. "Every great player I've seen got told no first."`},
+ {id:'g_hs2storm',when:c=>c.stage==='HS'&&c.year===2&&c.week===3,speaker:'Mr. Odell',title:'Lightning Delay',
+  text:c=>`The horn blows. Everyone runs to the clubhouse. Odell sits next to you while the rain hammers the windows.<br><br>"When I was young I caddied for a man who won three majors. He had two shots he trusted with his life. Want to learn one?"`,
+  choices:[{label:'The bump and run',res:'A low chip that runs like a putt. It saves you a stroke a round.',fx:c=>{bump(c,'shg',3);return '+3 Short Game';}},
+           {label:'The knockdown',res:'A low iron that cuts through the wind like it isn\'t there.',fx:c=>{bump(c,'acc',2);bump(c,'irn',1);return '+2 Driving Accuracy, +1 Iron Play';}}]},
+ {id:'g_hs3',when:c=>c.stage==='HS'&&c.year===3&&c.week===0,speaker:'Mom',title:'The Scout',
+  text:c=>`Mom works the grill at the clubhouse. She waves a napkin at you. A college coach left her his phone number on it.<br><br>"He's coming to watch your <b>4th event</b>," she says. "And he tipped well, so be nice."<br><br><b>Finish top 10 there to impress him.</b>`},
+ {id:'g_hs4var',when:c=>c.stage==='HS'&&c.year===4&&c.week===0&&c.seniorBump,speaker:'Doc Whitfield',title:'Senior Year',
+  text:c=>`Doc's one rule: seniors play varsity.<br><br>"You're in the lineup," he says. "Where you play in it is up to you."`},
+ {id:'g_hs4',when:c=>c.stage==='HS'&&c.year===4&&c.week===0,speaker:'Mr. Odell',title:'The Caddie Scholarship',
+  text:c=>`Every year Briar Ridge gives one caddie a scholarship. This year the members voted for you. Even ${RIVAL}'s dad.<br><br>Odell straightens your collar before the banquet. "You get to give a speech, or you can skip it and go practice. Your call."`,
+  choices:[{label:'Give the speech',res:'You thank Odell in front of 200 people. He pretends he has something in his eye.',fx:c=>{bump(c,'men',3);return '+3 Mental';}},
+           {label:'Go practice',res:'You hit balls under the barn light until midnight.',fx:c=>{c.sp+=2;return '+2 skill points';}}]},
+ {id:'g_el1',when:c=>c.stage==='EL'&&c.year===1&&c.week===0,speaker:'Coach Sato',title:'Qualifying Week',
+  text:c=>`At ${c.team.name}, nobody is guaranteed a spot. Every week, the team plays qualifying rounds. Top five travel. Everyone else stays home.<br><br>Coach Sato hands you a yardage book. "Caddie kid, huh? Good. You already know how to work."`,
   choices:[{label:'Live in the gym',res:'You add 15 yards off the tee by October.',fx:c=>{bump(c,'pow',3);return '+3 Power';}},
-           {label:'Live at the short game area',res:'Alvarez finds you chipping under the lights at midnight. She finally learns your name.',fx:c=>{bump(c,'shg',2);bump(c,'put',1);return '+2 Short Game, +1 Putting';}}]},
- {id:'el1rival',when:c=>c.stage==='EL'&&c.year===1&&c.week===2,speaker:'Group chat',title:'Old Rival, New Stage',
-  text:c=>{setRival(c,'EL');return `${RIVAL} went to college too. He's already the #3 amateur in the world.<br><br>Somebody tags you under his post: "remember when people compared these two? lol"<br><br>You screenshot it. For motivation. <b>He's in your events again.</b>`;}},
- {id:'el2nil',when:c=>c.stage==='EL'&&c.year===2&&c.week===2,speaker:'Golf brand',title:'The Offer',
-  text:c=>`A golf apparel brand wants you in their ad. $15,000 and a closet full of polos.<br><br>Coach Alvarez says it's your call, but the shoot means missing a week of practice.`,
-  choices:[{label:'Take the deal',res:'You pretend to hit a 3 wood for nine hours. Your dad watches the ad 30 times.',fx:c=>{c.money+=0.015;return '+$15,000';}},
-           {label:'Stay at practice',res:'You grind out the week on the range instead.',fx:c=>{c.sp+=2;return '+2 skill points';}}]},
- {id:'el3',when:c=>c.stage==='EL'&&c.year===3&&c.week===0,speaker:'Dad',title:'Going Pro?',
-  text:c=>`Agents call the house now. Dad writes every name on a notepad by the phone.<br><br>"Whatever happens," he says, "you're finishing your degree." Then he shows you the amateur rankings. ${RIVAL} is in the top 5. You're... not.<br><br>Yet.`},
- {id:'pro1',when:c=>c.stage==='PRO'&&c.year===1&&c.week===0,speaker:'Buck Lawson, two-time major winner',title:'Rookie',
-  text:c=>`Your practice round partner is Buck Lawson, a 44-year-old two-time major winner. He watches you warm up.<br><br>"Rookie. You want to last out here, or you want to be famous for a year?"`,
-  choices:[{label:'"I want to last."',res:'Buck shows you his whole routine: sleep, stretching, course notes.',fx:c=>{bump(c,'men',2);bump(c,'irn',1);return '+2 Mental, +1 Iron Play';}},
-           {label:'"Why not both?"',res:'He laughs. "We\'ll see, rookie."',fx:c=>{c.sp+=2;return '+2 skill points';}}]},
- {id:'pro1rival',when:c=>c.stage==='PRO'&&c.year===1&&c.week===2,speaker:'Golf radio',title:'Same Tour',
-  text:c=>{setRival(c,'PRO');return `"...and ${RIVAL} already has a tour win. But you know who's been quietly good? That rookie, ${escH(c.name)}."<br><br>Quietly good. You turn the radio off. <b>${RIVAL} is in your events. Beat him.</b>`;}},
- {id:'pro30',when:c=>c.stage==='PRO'&&c.age>=32&&c.week===0,speaker:'Tour physio',title:'The Back',
+           {label:'Chart every course',res:'Your yardage books are so good teammates ask to borrow them.',fx:c=>{bump(c,'irn',2);bump(c,'men',1);return '+2 Iron Play, +1 Mental';}}]},
+ {id:'g_el1rival',when:c=>c.stage==='EL'&&c.year===1&&c.week===2,speaker:'Golf magazine',title:'Two Paths',
+  text:c=>{setRival(c,'EL');return `A golf magazine runs a story: "${RIVAL}: Born to Play." There's a photo of him on his family's private course.<br><br>Odell mails you the article with a sticky note: "Born to play. You were born to work. Work wins." <b>He's in your events again.</b>`;}},
+ {id:'g_el2',when:c=>c.stage==='EL'&&c.year===2&&c.week===2,speaker:'Coach Sato',title:'Summer Amateurs',
+  text:c=>`You've been invited to play the summer amateur circuit: six events in six weeks, in six different states.<br><br>Sato says you could also rest. Your back has been tight.`,
+  choices:[{label:'Play the circuit',res:'You learn to win on strange courses in strange weather.',fx:c=>{bumpTop(c,2,1);bump(c,'men',1);return '+1 to your top two skills, +1 Mental';}},
+           {label:'Rest and rebuild',res:'You come back fresh and swing freely.',fx:c=>{c.recovery=true;c.sp+=1;return 'You age slower later, +1 skill point';}}]},
+ {id:'g_el3',when:c=>c.stage==='EL'&&c.year===3&&c.week===0,speaker:'Mr. Odell',title:'The Bag',
+  text:c=>`Agents start calling. ${RIVAL} is in the top 5 of the amateur rankings. You're... not. Yet.<br><br>Odell calls too. "I'm retiring from the shack," he says. "If you turn pro, I'd carry your bag. One more run for an old caddie."`},
+ {id:'g_pro1',when:c=>c.stage==='PRO'&&c.year===1&&c.week===0,speaker:'Buck Lawson, two-time major winner',title:'Monday Mornings',
+  text:c=>`Monday qualifier, 6am. Odell is on your bag in a borrowed caddie bib. Buck Lawson, a two-time major winner, recognizes him on the range.<br><br>"Odell? You caddied for my father." Buck looks at you. "Rookie, listen to this man. Or listen to me. Pick one."`,
+  choices:[{label:'Listen to Odell',res:'He reads every putt with you. You trust him completely.',fx:c=>{bump(c,'put',2);bump(c,'men',1);return '+2 Putting, +1 Mental';}},
+           {label:'Listen to Buck',res:'Buck shows you how tour players practice: less, but better.',fx:c=>{bump(c,'irn',2);bump(c,'acc',1);return '+2 Iron Play, +1 Driving Accuracy';}}]},
+ {id:'g_pro1rival',when:c=>c.stage==='PRO'&&c.year===1&&c.week===2,speaker:'Golf broadcast',title:'Caddie vs. Member',
+  text:c=>{setRival(c,'PRO');return `The broadcast tells your story: the caddie kid and the member's son, now both on tour.<br><br>${RIVAL} already has a win. In the interview he says he "doesn't remember" you. Odell laughs out loud. "He remembers." <b>${RIVAL} is in your events. Beat him.</b>`;}},
+ {id:'g_pro2',when:c=>c.stage==='PRO'&&c.year===2&&c.week===0,speaker:'Briar Ridge',title:'Honorary Member',
+  text:c=>`A letter arrives from Briar Ridge Country Club. They've made you an honorary member. Your photo is going up in the caddie shack, next to Odell's.<br><br>Mom still works the grill. Now she tells every customer which booth you used to eat lunch in.`},
+ {id:'g_pro30',when:c=>c.stage==='PRO'&&c.age>=32&&c.week===0,speaker:'Tour physio',title:'The Back',
   text:c=>`Your lower back aches every morning now. The physio slides a plan across the table: stretching, cold tubs, fewer range balls.`,
   choices:[{label:'Commit to recovery',res:'You feel younger than you are.',fx:c=>{c.recovery=true;return 'You age slower from now on';}},
-           {label:'Grind like a rookie',res:'Pain is temporary. Trophies are forever.',fx:c=>{c.sp+=3;return '+3 skill points';}}]}
+           {label:'Grind like a caddie',res:'You never had it easy. Why start now?',fx:c=>{c.sp+=3;return '+3 skill points';}}]}
 ];
 function pendingStory(){const c=career;if(!c)return null;c.story=c.story||{};return STORY.find(b=>!c.story[b.id]&&b.when(c))||null;}
 function showStory(b){
@@ -704,8 +749,8 @@ const PROMO={
  'Varsity #5':'Coach: "You\'re on varsity. Don\'t look back."',
  'Varsity #2':'Coach: "Number two. The whole team counts on your card now."',
  '#1 Player':'Coach: "You tee off first. Earned, not given."',
- 'Lineup #5':'Coach Alvarez: "You made the traveling team. Now stay on it."',
- 'Lineup #2':'Coach Alvarez: "The others look at you now. Lead them."',
+ 'Lineup #5':'Coach Sato: "You made the traveling team. Now stay on it."',
+ 'Lineup #2':'Coach Sato: "The others look at you now. Lead them."',
  'Tour Member':'Tour official: "Here\'s your tour card. You\'re exempt all season."',
  'Top 50 in the World':'Agent: "Top 50. Every big event wants you now."',
  'Top 10 in the World':'Agent: "Top 10 in the world. Your face is on the posters."'
@@ -731,7 +776,7 @@ function finishEvent(R){
  let sp=Math.max(1,Math.round((base+(S.bird+S.eag*2)*0.3)*(R.simmed?0.5:1)*(1+(c.role||0)*0.12)));
  let extra='';
  if(R.rivalRes==='beat'){sp+=1;extra+=`<div class="mt" style="margin-top:6px">🔥 Beat ${RIVAL}: +1</div>`;}
- if(c.stage==='HS'&&c.year===3&&!c.inPost&&c.week===3){c.scoutBonus=R.place<=10?3:1;extra+=`<div class="mt" style="margin-top:6px">🔎 The college scout ${R.place<=10?'left impressed. Your stock went up!':'took notes, but you needed a top 10.'}</div>`;}
+ if(c.stage==='HS'&&c.year===3&&!c.inPost&&c.week===3){c.scoutBonus=(c.scoutBonus||0)+(R.place<=10?3:1);extra+=`<div class="mt" style="margin-top:6px">🔎 The college scout ${R.place<=10?'left impressed. Your stock went up!':'took notes, but you needed a top 10.'}</div>`;}
  let money='';
  {const p=c.stage==='PRO'?purse(R.place,R.ev.major):amCash(R.place,c.stage);c.money+=p;money=`<div class="card" style="text-align:center"><div class="mt">${c.stage==='PRO'?'Prize money':'Sponsor bonus'}</div><div class="big gold" style="font-size:30px">${fmtMoney(p)}</div><div class="mt">Bank: ${fmtMoney(c.money)} · spend it in the 🛒 Pro Shop on better clubs</div></div>`;}
  if(R.place===1&&R.ev.major)c.titles.push(`Major · ${R.ev.name} · ${yearLabel()}`);
@@ -836,6 +881,7 @@ function progress(){
  for(const k of POS_ATTRS[c.pos]){
   let d=st==='HS'?Math.round(rand(2,4)):st==='EL'?Math.round(rand(2,3)):age<30?Math.round(rand(0,2)):age<36?Math.round(rand(-1,1)):Math.round(rand(-3,-1));
   if(age>=34&&k==='pow')d-=1;
+  const lvl=st==='EL'?78:st==='PRO'&&age<32?84:0;if(lvl&&c.attrs[k]<lvl-10)d+=Math.round(rand(1,3));
   if(c.recovery&&d<0)d=Math.ceil(d/2);
   const nv=clamp(c.attrs[k]+d,5,99);ch[k]=nv-c.attrs[k];c.attrs[k]=nv;
  }
@@ -854,16 +900,16 @@ function afterSeason(){
 function recruitScore(){const hs=career.careerStats.HS;return ovr()+clamp((perf(hs)-3)*0.8,-4,6)+career.awards.filter(a=>a.includes('All-')).length*1.5+(career.scoutBonus||0)+career.titles.filter(t=>t.startsWith('State')).length*2;}
 function showRecruiting(){
  const sc=recruitScore(),th={5:70,4:63,3:56,2:0};
- const tiers=[5,4,3,2].filter(t=>sc>=th[t]).slice(0,2);
- let offers=[];tiers.forEach(t=>offers.push(...shuffle(PROGRAMS.filter(c=>c.tier===t)).slice(0,2)));
- offers=offers.slice(0,4);save();
+ const tiers=[5,4,3,2].filter(t=>sc>=th[t]).slice(0,3);
+ let offers=[];tiers.forEach((t,i)=>offers.push(...shuffle(PROGRAMS.filter(c=>c.tier===t)).slice(0,i<2?2:1)));
+ offers=offers.slice(0,5);save();
  showInfo(`<h2>📬 SCHOLARSHIP OFFERS</h2><div class="card" style="text-align:center"><div class="mt">You're a ${sc>=70?'⭐⭐⭐⭐⭐':sc>=63?'⭐⭐⭐⭐':sc>=56?'⭐⭐⭐':'⭐⭐'} recruit. Pick your college!</div></div>
- ${offers.map(o=>`<div class="card"><div class="pl"><div class="jn" style="background:${o.color};color:${o.alt};font-size:15px">${o.abbr}</div><div><div class="nm" style="font-size:18px">${o.name}</div><div class="stars">${stars(o.tier)}</div><div class="mt">${o.tier>=5?'National title contender, huge pro exposure':o.tier===4?'Strong program':o.tier===3?'Solid program':'Small program, chance to play right away'}</div></div></div><button class="btn green small" style="width:100%;margin:10px 0 0" onclick="commitCollege('${o.name.replace(/'/g,"\\'")}')">Commit</button></div>`).join('')}`);
+ ${offers.map(o=>`<div class="card"><div class="pl"><div class="jn" style="background:${o.color};color:${o.alt};font-size:15px">${o.abbr}</div><div><div class="nm" style="font-size:18px">${o.name}</div><div class="stars">${stars(o.tier)}</div>${o.vibe?`<div class="mt" style="font-style:italic;opacity:.9">${o.vibe}</div>`:''}<div class="mt">${o.tier>=5?'National title contender, huge pro exposure':o.tier===4?'Strong program':o.tier===3?'Solid program':'Small program, chance to play right away'}</div></div></div><button class="btn green small" style="width:100%;margin:10px 0 0" onclick="commitCollege('${o.name.replace(/'/g,"\\'")}')">Commit</button></div>`).join('')}`);
 }
 function commitCollege(name){
  const o=PROGRAMS.find(c=>c.name===name),c=career;
- c.stage='EL';c.year=1;c.team=Object.assign({},o);newSeason();save();
- showInfo(`<h2>YOU'RE COMMITTED!</h2><div class="card" style="text-align:center"><div class="big" style="font-size:30px;color:${o.alt}">${o.name}</div><div class="stars" style="margin-top:6px">${stars(o.tier)}</div><div class="mt" style="margin-top:8px">Play well enough and you can turn pro after your 3rd college season.</div></div><div class="card" style="text-align:center"><div class="mt">New level, new reality. Everyone here won their state. Courses are longer and the fields are deeper. Earn your spot in the lineup.</div></div><button class="btn green" onclick="showHub()">Continue</button>`);
+ const hsOvr=ovr(c),newOvr=Math.max(10,hsOvr-15);c.lostCash=c.money;c.money=0;c.stage='EL';c.year=1;c.team=Object.assign({},o);setOvrTo(c,newOvr);newSeason();save();
+ showInfo(`<h2>YOU'RE COMMITTED!</h2><div class="card" style="text-align:center"><div class="big" style="font-size:30px;color:${o.alt}">${o.name}</div><div class="stars" style="margin-top:6px">${stars(o.tier)}</div><div class="mt" style="margin-top:8px">Play well enough and you can turn pro after your 3rd college season.</div><div class="mt loss" style="margin-top:6px">💸 New level, fresh start: your bank is reset to $0${career.lostCash?` (you lost ${fmtMoney(career.lostCash)})`:''}. Your gear stays.</div></div><div class="card" style="text-align:center"><div class="mt">New level, new reality. Everyone here won their state. Courses are longer and the fields are deeper.</div><div class="big" style="font-size:30px;margin:6px 0"><span style="opacity:.5">${hsOvr}</span> → <span class="loss">${newOvr} OVR</span> <span class="mt">(−15)</span></div><div class="mt">You'll climb back fast. Earn your spot in the lineup.</div></div><button class="btn green" onclick="showHub()">Continue</button>`);
 }
 function draftScore(){const el=career.careerStats.EL;return ovr()+(TIER_BONUS[career.team.tier]||0)+clamp((perf(el)-3)*0.8,-3,5)+career.awards.filter(a=>a.includes('American')).length*1.5+career.titles.filter(t=>t.startsWith('NCAA')).length*3-10;}
 function draftRound(ds){return ds>=64?1:ds>=59?2:ds>=55?3:ds>=51?4:ds>=47?5:0;}
@@ -879,10 +925,10 @@ function showDraft(){
  const sal=r===1?+(rand(3,6)).toFixed(1):r===2?1.8:r===3?1.2:r?0.8:0.4;
  showInfo(`<h2>✍️ SIGNING DAY</h2><div class="card" style="text-align:center" id="draftBox"><div class="mt">The sponsor offers are in...</div></div><div id="draftBtn"></div>`);
  const lines=r?[`${r<=2?'A bidding war breaks out...':'A few offers come in...'}`,`${team.name} signs...`,`${c.name}, ${DTIER[r]}!`]:['Most sponsors pass on you.','Nobody wants to take the risk...',`But ${team.name} gives you a shot!`];
- let i=0;const step=()=>{const b=$('draftBox');if(!b)return;b.innerHTML+=`<div style="font-size:${i===2?24:17}px;font-weight:900;margin-top:10px;${i===2?'color:#ffd166':''}">${escH(lines[i])}</div>`;i++;if(i<lines.length)setTimeout(step,1300);else{sfx.cheer();$('draftBtn').innerHTML=`<div class="card" style="text-align:center"><div class="mt">Sponsor deal</div><div class="big gold" style="font-size:30px">$${sal.toFixed(1)}M / yr</div></div><div class="card" style="text-align:center"><div class="mt">Welcome to the tour. Longer courses. Faster greens. Grown adults who do this for a living.</div><div class="mt" style="margin-top:6px">You start as a Monday qualifier. Play well to earn your tour card.</div></div><button class="btn green" onclick="showHub()">Start Pro Career</button>`;}};
+ let i=0;const step=()=>{const b=$('draftBox');if(!b)return;b.innerHTML+=`<div style="font-size:${i===2?24:17}px;font-weight:900;margin-top:10px;${i===2?'color:#ffd166':''}">${escH(lines[i])}</div>`;i++;if(i<lines.length)setTimeout(step,1300);else{sfx.cheer();$('draftBtn').innerHTML=`<div class="card" style="text-align:center"><div class="mt">Sponsor deal</div><div class="big gold" style="font-size:30px">$${sal.toFixed(1)}M / yr</div></div><div class="card" style="text-align:center"><div class="mt">Welcome to the tour. Longer courses. Faster greens. Grown adults who do this for a living.</div><div class="mt loss" style="margin-top:6px">💸 New level, fresh start: your bank is reset to $0${career.lostCash?` (you lost ${fmtMoney(career.lostCash)})`:''}. Your gear stays.</div><div class="mt" style="margin-top:6px">You start as a Monday qualifier. Play well to earn your tour card.</div></div><div class="card" style="text-align:center"><div class="mt">Tour-level reality check.</div><div class="big" style="font-size:30px;margin:6px 0"><span style="opacity:.5">${c._colOvr}</span> → <span class="loss">${c._proOvr} OVR</span> <span class="mt">(−15)</span></div><div class="mt">Climb back up, one round at a time.</div></div><button class="btn green" onclick="showHub()">Start Pro Career</button>`;}};
  setTimeout(step,900);
  c.draft=r?`Signed with ${team.name} as a ${DTIER[r].toLowerCase()}`:`Q-School walk-on, given a shot by ${team.name}`;
- c.stage='PRO';c.year=1;c.team=Object.assign({},team);c.salary=sal;c.contractYears=4;newSeason();save();
+ c._colOvr=ovr(c);c._proOvr=Math.max(10,c._colOvr-15);c.lostCash=c.money;c.money=0;c.stage='PRO';c.year=1;c.team=Object.assign({},team);c.salary=sal;c.contractYears=4;setOvrTo(c,c._proOvr);newSeason();save();
 }
 function confirmRetire(){askConfirm('Retire from golf? This ends your career.','Retire',retire);}
 function legacyHtml(c){
@@ -1059,19 +1105,19 @@ function buildHoleScene(H){
  const W=maxX-minX,Lz=maxZ-minZ,sx=Math.ceil(W/3),sz=Math.ceil(Lz/3);
  const geo=new THREE.PlaneGeometry(W,Lz,sx,sz);geo.rotateX(-Math.PI/2);geo.translate(minX+W/2,0,minZ+Lz/2);
  const pos=geo.attributes.position,cols=new Float32Array(pos.count*3);
- for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i);pos.setY(i,hAt(H,x,z));let s=surfAt(H,x,z);let c=SURF_COL[s];
+ for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i);{const de=Math.min(x-minX,maxX-x,z-minZ,maxZ-z);let yy=hAt(H,x,z);if(de<22)yy=lerp(-7,yy,sstep(de/22));pos.setY(i,yy);}let s=surfAt(H,x,z);let c=SURF_COL[s];
   let k=1+(Math.sin(x*0.7+z*1.3)*0.5+Math.sin(x*2.1-z*0.9)*0.5)*0.03;if(TEX_SCALE[s])k*=TEX_SCALE[s];
   if(s==='fair'){const pi=pathInfo(H,x,z);k*=(Math.floor(pi.t*H.pathLen/9)%2)?1.06:0.95;}
   if(s==='rough'){const pi=pathInfo(H,x,z);k*=pi.d>H.fw/2+30?0.9:1;}
   cols[i*3]=c[0]*k;cols[i*3+1]=c[1]*k;cols[i*3+2]=c[2]*k;}
  geo.setAttribute('color',new THREE.BufferAttribute(cols,3));geo.computeVertexNormals();
  {const gt=grassTex.clone();gt.needsUpdate=true;gt.repeat.set(W/7,Lz/7);const tm=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true,map:gt}));tm.receiveShadow=true;holeGroup.add(tm);}
- const outer=new THREE.Mesh(new THREE.PlaneGeometry(6000,6000),mat('#3b6a33'));outer.rotation.x=-Math.PI/2;outer.position.set(0,-2.2,-300);holeGroup.add(outer);
+ const outer=new THREE.Mesh(new THREE.PlaneGeometry(6000,6000),mat('#3b6a33'));outer.rotation.x=-Math.PI/2;outer.position.set(0,-7.2,-300);holeGroup.add(outer);
  // green, bunkers, water overlays that follow the ground
  const disc=(cx,cz,rad,color,lift,seg)=>{const g=new THREE.CircleGeometry(rad,seg||40,0,Math.PI*2);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)+cx,z=p.getZ(i)+cz;p.setX(i,x);p.setZ(i,z);p.setY(i,hAt(H,x,z)+lift);}g.computeVertexNormals();const m=new THREE.Mesh(g,mat(color));holeGroup.add(m);return m;};
  // denser green
  {const g=new THREE.CircleGeometry(H.gr,56,0,Math.PI*2);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)+H.G.x,z=p.getZ(i)+H.G.z;p.setX(i,x);p.setZ(i,z);p.setY(i,hAt(H,x,z)+0.05);}g.computeVertexNormals();const gt=grassTex.clone();gt.needsUpdate=true;gt.repeat.set(H.gr/1.2,H.gr/1.2);const gm=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0x8ee07a,map:gt}));gm.receiveShadow=true;holeGroup.add(gm);}
- for(const b of H.bunkers){const g=new THREE.CircleGeometry(b.r,24,0,Math.PI*2);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)+b.x,z=p.getZ(i)+b.z;p.setX(i,x);p.setZ(i,z);p.setY(i,hAt(H,x,z)+0.06);}g.computeVertexNormals();const st=sandTex.clone();st.needsUpdate=true;st.repeat.set(b.r/2,b.r/2);const bm=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xffffff,map:st}));bm.receiveShadow=true;holeGroup.add(bm);}
+ for(const b of H.bunkers){const g=new THREE.CircleGeometry(b.r,24,0,Math.PI*2);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)+b.x,z=p.getZ(i)+b.z;p.setX(i,x);p.setZ(i,z);p.setY(i,hAt(H,x,z)+0.06);}g.computeVertexNormals();const st=sandTex.clone();st.needsUpdate=true;st.repeat.set(b.r/2,b.r/2);const bm=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xd9c9a0,map:st}));bm.receiveShadow=true;holeGroup.add(bm);}
  for(const w of H.water){const m=new THREE.Mesh(new THREE.CircleGeometry(w.r+0.6,40),new THREE.MeshPhongMaterial({color:0x2d6fa8,specular:0xddeeff,shininess:90,transparent:true,opacity:0.9}));m.rotation.x=-Math.PI/2;m.position.set(w.x,w.h+0.6,w.z);holeGroup.add(m);w.surfY=w.h+0.6;}
  // tee markers
  for(const s of[-1,1]){const m=new THREE.Mesh(new THREE.SphereGeometry(0.16,10,8),mat('#ef4444'));m.position.set(H.tee.x+s*2.5,H.teeH+0.15,H.tee.z-1);holeGroup.add(m);}
